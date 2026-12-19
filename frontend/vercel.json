@@ -3,8 +3,14 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "api/_demo_data.json"
+    }
+  },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/api-demo/(.*)", "destination": "/api/index.mjs?__path=$1" },
+    { "source": "/((?!api-demo/|api/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
