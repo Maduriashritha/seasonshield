@@ -1,0 +1,35 @@
+# Version control & local virtual environments
+.git
+.gitignore
+.venv
+.venv-ml
+backend/venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Secrets & local env files
+.env
+.env.*
+backend/.env
+backend/.env.*
+frontend/.env.local
+
+# Local SQLite database & caches (production uses PostgreSQL)
+backend/data/v2/*.db
+backend/data/v2/*.db-wal
+backend/data/v2/*.db-shm
+backend/data/cache
+
+# Large >100 MB offline-only SCADA CSVs (loaded once into PostgreSQL via offline ETL)
+backend/data/processed/telangana_water_data.csv
+backend/data/water_level_and_dicharge_scada_hourly_telangana_2026.csv
+
+# Frontend (deployed separately on Vercel)
+frontend
+
+# Reports & local artifacts
+*.md
+*.zip

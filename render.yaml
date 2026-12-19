@@ -1,0 +1,48 @@
+# Render Blueprint for SeasonShield Backend V1 (frozen) + V2 (M1-M6)
+# NOTE:
+# - Default below targets `free` ($0/mo) for initial evaluation ONLY.
+# - Render Free provides 512 MB RAM / 0.1 CPU and sleeps after 15 min idle (30-60s cold start).
+#   Measured local single-worker peak RSS is ~280 MB; upgrade `plan` to `standard`
+#   ($25/mo, 2 GB RAM / 1 CPU) if OOM kills or cold starts impact reliability.
+# - Zero secrets are stored here. Set all `sync: false` values in the Render dashboard.
+services:
+  - type: web
+    name: seasonshield-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: singapore
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: V2_DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: V2_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: V2_ALLOWED_ORIGINS
+        sync: false
+      - key: LOG_LEVEL
+        value: INFO
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: V2_ADMIN_API_KEY
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
+      - key: PUSH_ENCRYPTION_KEY
+        sync: false
+      - key: PUSH_ENCRYPTION_KEYS
+        sync: false
+      - key: PUSH_ENCRYPTION_KEY_VERSION
+        value: k1

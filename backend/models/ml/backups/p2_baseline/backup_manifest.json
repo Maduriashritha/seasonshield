@@ -1,0 +1,16 @@
+{
+  "created_at_utc": "2026-12-18T19:59:31.981207+00:00",
+  "p2_git_commit": "884038c",
+  "files": {
+    "dry_spell_14d_model.joblib": {
+      "sha256": "4a91636dbf29b944b6ac0c73ddcad2f5c3112ee3dcbfce92807a50418677c912",
+      "size_bytes": 41310
+    },
+    "training_report.json": {
+      "sha256": "5c1998494c8c21ffe63135bd9a21f24be2d1fbbbc6afe8dc21e050256241763a",
+      "size_bytes": 16991
+    }
+  },
+  "untouched_excess_rain_14d_sha256": "8db664139c74d62614dbb240e809ed8e2cc135b49f1937debabe183b6ca6fa53",
+  "rollback_instructions": "Copy backups/p2_baseline/dry_spell_14d_model.joblib and backups/p2_baseline/training_report.json back to backend/models/ml/ and clear ml_service caches."
+}

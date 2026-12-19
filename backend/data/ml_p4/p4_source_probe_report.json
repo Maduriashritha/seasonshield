@@ -1,0 +1,253 @@
+{
+  "probed_at_utc": "2026-12-18T20:06:09.467080+00:00",
+  "open_meteo_era5_extended": {
+    "status": 200,
+    "vars": {
+      "wind_speed_10m_max": {
+        "non_null": 7,
+        "sample": [
+          20.8,
+          24.6,
+          24.9
+        ],
+        "unit": "km/h"
+      },
+      "wind_gusts_10m_max": {
+        "non_null": 7,
+        "sample": [
+          40.3,
+          47.2,
+          50.4
+        ],
+        "unit": "km/h"
+      },
+      "wind_direction_10m_dominant": {
+        "non_null": 7,
+        "sample": [
+          278,
+          263,
+          264
+        ],
+        "unit": "\u00b0"
+      },
+      "pressure_msl_mean": {
+        "non_null": 7,
+        "sample": [
+          1002.9,
+          1002.5,
+          1002.6
+        ],
+        "unit": "hPa"
+      },
+      "surface_pressure_mean": {
+        "non_null": 7,
+        "sample": [
+          946.8,
+          946.1,
+          946.4
+        ],
+        "unit": "hPa"
+      },
+      "dew_point_2m_mean": {
+        "non_null": 7,
+        "sample": [
+          22.4,
+          21.4,
+          21.3
+        ],
+        "unit": "\u00b0C"
+      },
+      "soil_moisture_0_to_7cm_mean": {
+        "non_null": 7,
+        "sample": [
+          0.251,
+          0.353,
+          0.412
+        ],
+        "unit": "m\u00b3/m\u00b3"
+      },
+      "soil_moisture_7_to_28cm_mean": {
+        "non_null": 7,
+        "sample": [
+          0.213,
+          0.248,
+          0.402
+        ],
+        "unit": "m\u00b3/m\u00b3"
+      },
+      "vapour_pressure_deficit_max": {
+        "non_null": 7,
+        "sample": [
+          1.14,
+          0.65,
+          1.39
+        ],
+        "unit": "kPa"
+      },
+      "relative_humidity_2m_mean": {
+        "non_null": 7,
+        "sample": [
+          87,
+          91,
+          84
+        ],
+        "unit": "%"
+      }
+    }
+  },
+  "nasa_power_extended": {
+    "status": 200,
+    "vars": {
+      "PS": {
+        "non_null": 7,
+        "sample": [
+          [
+            "20100701",
+            94.6
+          ],
+          [
+            "20100702",
+            94.71
+          ],
+          [
+            "20100703",
+            94.64
+          ]
+        ]
+      },
+      "WS10M": {
+        "non_null": 7,
+        "sample": [
+          [
+            "20100701",
+            7.67
+          ],
+          [
+            "20100702",
+            5.59
+          ],
+          [
+            "20100703",
+            5.27
+          ]
+        ]
+      },
+      "WD10M": {
+        "non_null": 7,
+        "sample": [
+          [
+            "20100701",
+            277.0
+          ],
+          [
+            "20100702",
+            283.8
+          ],
+          [
+            "20100703",
+            266.2
+          ]
+        ]
+      },
+      "T2MDEW": {
+        "non_null": 7,
+        "sample": [
+          [
+            "20100701",
+            22.62
+          ],
+          [
+            "20100702",
+            21.42
+          ],
+          [
+            "20100703",
+            21.04
+          ]
+        ]
+      },
+      "GWETTOP": {
+        "non_null": 7,
+        "sample": [
+          [
+            "20100701",
+            0.73
+          ],
+          [
+            "20100702",
+            0.75
+          ],
+          [
+            "20100703",
+            0.62
+          ]
+        ]
+      },
+      "GWETROOT": {
+        "non_null": 7,
+        "sample": [
+          [
+            "20100701",
+            0.57
+          ],
+          [
+            "20100702",
+            0.62
+          ],
+          [
+            "20100703",
+            0.61
+          ]
+        ]
+      }
+    }
+  },
+  "noaa_oni_enso": {
+    "status": 200,
+    "n_lines": 86,
+    "head": [
+      " 1950         2026",
+      "1950  -1.32 -1.20 -1.12 -1.08 -1.10 -0.90 -0.62   -0.57  -0.56  -0.62  -0.66 -0.79",
+      "1951  -0.66 -0.36 -0.04  0.16  0.27  0.50  0.71    0.90   1.02   1.03   0.96  0.71",
+      "1952   0.52  0.27  0.33  0.18 -0.07 -0.44 -0.45   -0.20   0.03   0.04  -0.11  0.06"
+    ],
+    "tail": [
+      " As of 09/7/2026, uses NOAA ERSST V6",
+      " represents 3 month running mean of ERSST.v6 SST. The latest values can change slightly.",
+      " anomalies in the Ni\u00f1o 3.4 region ",
+      " (5N-5oS, 120o-170oW)]"
+    ]
+  },
+  "noaa_dmi_iod": {
+    "status": 200,
+    "n_lines": 165,
+    "head": [
+      " 1870 2026",
+      "1870    -0.438    -0.337     0.177    -0.048    -0.480    -0.548    -0.650    -0.522    -0.728    -0.636    -0.401    -0.376",
+      "1871    -0.273    -0.170    -0.212    -0.148    -0.115    -0.163    -0.444    -0.375    -0.336    -0.527    -0.217    -0.229",
+      "1872    -0.037     0.041    -0.075    -0.083    -0.148    -0.083    -0.285    -0.325    -0.333    -0.270    -0.106    -0.110"
+    ],
+    "tail": [
+      "using SST anomaly 10S:10N,50E-70E minus 10S:0,90E-110E area averaged",
+      "Timeseries output created at NOAA PSL",
+      "https://psl.noaa.gov/gcos_wgsp/timeseries/DMI",
+      "Preliminary. "
+    ]
+  },
+  "bom_mjo_rmm": {
+    "status": 200,
+    "n_lines": 19194,
+    "head": [
+      " RMM values up to \"real time\". 19740601-20131231: Both SST1 variability (ENSO) and 120-day mean have been removed in these RMM values; 20140101-: Only the 120-day has been removed.",
+      " year, month, day, RMM1, RMM2, phase, amplitude.  Missing Value= 1.E36 or 999",
+      "        1974           6           1   1.6344700       1.2030400               5   2.0294800      WH04_method:_OLR_&_NCEP_wind                ",
+      "        1974           6           2   1.6028900       1.0151200               5   1.8972900      WH04_method:_OLR_&_NCEP_wind                "
+    ],
+    "tail": [
+      "        2026          12          13  0.79067326      -2.8251131               3   2.9336715      Gottschalk10_method:_OLR_&_ACCESS_wind      ",
+      "        2026          12          14  0.98096991      -2.7974615               3   2.9644718      Gottschalk10_method:_OLR_&_ACCESS_wind      ",
+      "        2026          12          15  0.72814667      -2.6632514               3   2.7609973      Gottschalk10_method:_OLR_&_ACCESS_wind      ",
+      "        2026          12          16  0.59197718      -2.5136125               3   2.5823798      Gottschalk10_method:_OLR_&_ACCESS_wind      "
+    ]
+  }
+}

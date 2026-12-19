@@ -1,0 +1,160 @@
+{
+  "soilgrids_probe": {
+    "hq_probes": {
+      "ADILABAD": {
+        "status_code": 200,
+        "lat": 19.6641,
+        "lon": 78.532,
+        "geometry_coords": [
+          78.532,
+          19.6641
+        ],
+        "raw_values_0_5cm": {
+          "clay": null,
+          "sand": null,
+          "silt": null
+        },
+        "is_all_null": true
+      },
+      "KHAMMAM": {
+        "status_code": 200,
+        "lat": 17.2473,
+        "lon": 80.1514,
+        "geometry_coords": [
+          80.1514,
+          17.2473
+        ],
+        "raw_values_0_5cm": {
+          "clay": null,
+          "sand": null,
+          "silt": null
+        },
+        "is_all_null": true
+      },
+      "HYDERABAD": {
+        "status_code": 200,
+        "lat": 17.385,
+        "lon": 78.4867,
+        "geometry_coords": [
+          78.4867,
+          17.385
+        ],
+        "raw_values_0_5cm": {
+          "clay": null,
+          "sand": null,
+          "silt": null
+        },
+        "is_all_null": true
+      },
+      "RANGAREDDY": {
+        "status_code": 200,
+        "lat": 17.34,
+        "lon": 78.25,
+        "geometry_coords": [
+          78.25,
+          17.34
+        ],
+        "raw_values_0_5cm": {
+          "clay": 281,
+          "sand": 458,
+          "silt": 260
+        },
+        "is_all_null": false
+      }
+    },
+    "offset_probes": {
+      "ADILABAD_offset_10km_S": {
+        "status_code": 200,
+        "lat": 19.574,
+        "lon": 78.532,
+        "raw_values_0_5cm": {
+          "clay": 387,
+          "sand": 261,
+          "silt": 351
+        },
+        "has_data": true
+      },
+      "KHAMMAM_offset_10km_W": {
+        "status_code": 200,
+        "lat": 17.247,
+        "lon": 80.057,
+        "raw_values_0_5cm": {
+          "clay": null,
+          "sand": null,
+          "silt": null
+        },
+        "has_data": false
+      },
+      "HYDERABAD_rural_25km_SE": {
+        "status_code": 200,
+        "lat": 17.2,
+        "lon": 78.65,
+        "raw_values_0_5cm": {
+          "clay": null,
+          "sand": null,
+          "silt": null
+        },
+        "has_data": false
+      }
+    }
+  },
+  "open_meteo_probe": {
+    "early_2010": {
+      "status_code": 200,
+      "n_days": 10,
+      "et0_non_null": 10,
+      "et0_sample": [
+        4.03,
+        4.04,
+        4.13,
+        4.16,
+        4.01
+      ],
+      "daily_units": {
+        "time": "iso8601",
+        "precipitation_sum": "mm",
+        "temperature_2m_max": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "et0_fao_evapotranspiration": "mm"
+      }
+    },
+    "drought_2015_jul": {
+      "status_code": 200,
+      "n_days": 7,
+      "et0_non_null": 7,
+      "et0_sample": [
+        4.04,
+        3.45,
+        5.72,
+        5.6,
+        6.43
+      ],
+      "daily_units": {
+        "time": "iso8601",
+        "precipitation_sum": "mm",
+        "temperature_2m_max": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "et0_fao_evapotranspiration": "mm"
+      }
+    },
+    "overlap_2016_jun": {
+      "status_code": 200,
+      "n_days": 7,
+      "et0_non_null": 7,
+      "et0_sample": [
+        7.19,
+        8.13,
+        8.72,
+        7.51,
+        6.12
+      ],
+      "daily_units": {
+        "time": "iso8601",
+        "precipitation_sum": "mm",
+        "temperature_2m_max": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "et0_fao_evapotranspiration": "mm"
+      }
+    }
+  }
+}

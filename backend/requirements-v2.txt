@@ -1,0 +1,12 @@
+# SeasonShield v2 Milestone 1 additive dependencies (installed in .venv-ml only)
+sqlalchemy==2.1.10
+alembic==1.20.1
+pyjwt==2.15.1
+pyshp==3.2.0
+pyproj==3.8.0
+# Milestone 5 Browser Web Push dependencies (.venv-ml only)
+pywebpush==2.5.0
+py-vapid==1.9.6
+http-ece==1.2.3
+# Production PostgreSQL driver (SQLAlchemy 2.1 native default for postgresql://)
+psycopg[binary]>=3.2,<4.0

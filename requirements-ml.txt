@@ -1,0 +1,26 @@
+# SeasonShield P2 - Isolated Python 3.12 ML Environment Dependencies
+# Install into .venv-ml (do NOT install into the Python 3.14.7 .venv):
+#   uv venv .venv-ml --python 3.12
+#   uv pip install --python .venv-ml\Scripts\python.exe -r requirements-ml.txt
+
+numpy>=1.26,<2.3
+pandas>=2.2,<3.0
+scikit-learn>=1.5,<1.7
+scipy>=1.14,<1.19
+xgboost>=2.1,<3.1
+lightgbm>=4.5,<4.7
+flaml[automl]>=2.3,<2.6
+shap>=0.46,<0.50
+joblib>=1.4,<2.0
+
+# Backend & testing runtime inside .venv-ml
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.32.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+python-dotenv>=1.0.0,<2.0.0
+tenacity>=9.0.0,<10.0.0
+geopy>=2.4.0,<3.0.0
+google-genai>=1.0.0,<4.0.0
+httpx>=0.27.0,<1.0.0
+requests>=2.32.0,<3.0.0
+pytest>=8.0.0,<10.0.0

@@ -1,0 +1,50 @@
+{
+  "acquired_at_utc": "2026-12-18T20:07:01.091039+00:00",
+  "temporal_scope": "2010-01-01 to 2023-12-31 (2024-2025 intentionally excluded!)",
+  "open_meteo_era5_ext": {
+    "file": "open_meteo_era5_ext_12districts_2010_2023.csv",
+    "source": "Open-Meteo Historical Weather API (ERA5/ERA5-Land reanalysis)",
+    "rows": 61356,
+    "districts": 12,
+    "date_min": "2010-01-01",
+    "date_max": "2023-12-31",
+    "nulls": {
+      "district": 0,
+      "date": 0,
+      "om_pressure_msl_hpa": 0,
+      "om_dewpoint_c": 0,
+      "om_wind_max_kmh": 0,
+      "om_wind_gust_kmh": 0,
+      "om_wind_dir_deg": 0,
+      "om_sm_0_7cm": 0,
+      "om_sm_7_28cm": 0,
+      "om_vpd_max_kpa": 0,
+      "om_rh_mean_pct": 0
+    }
+  },
+  "climate_indices": {
+    "file": "climate_indices_daily_lagged_2010_2023.csv",
+    "sources": {
+      "oni_enso": "NOAA PSL ERSSTv6 Oceanic Nino Index (lagged 1m & 2m to avoid publication/month-end leakage)",
+      "dmi_iod": "NOAA PSL HadISST Dipole Mode Index (lagged 1m & 2m)",
+      "mjo_rmm": "Australian BoM daily RMM1/RMM2/phase/amplitude (lagged 1d)"
+    },
+    "rows": 5113,
+    "date_min": "2010-01-01",
+    "date_max": "2023-12-31",
+    "nulls": {
+      "date": 0,
+      "mjo_rmm1_lag1d": 1,
+      "mjo_rmm2_lag1d": 1,
+      "mjo_phase_lag1d": 1,
+      "mjo_amp_lag1d": 1,
+      "oni_lag1m": 0,
+      "oni_lag2m": 0,
+      "dmi_lag1m": 0,
+      "dmi_lag2m": 0
+    },
+    "known_method_caveat": "BoM MJO RMM header notes: 1974-2013 removes both ENSO SST1 and 120d mean; 2014-present removes 120d mean only (minor discontinuity at 2014-01-01)."
+  },
+  "errors": [],
+  "updated_at_utc": "2026-12-18T20:12:10.283140+00:00"
+}

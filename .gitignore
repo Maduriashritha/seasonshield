@@ -1,0 +1,25 @@
+﻿.venv/
+.venv-ml/
+backend/venv/
+backend/data/cache/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+backend/data/v2/*.db
+backend/data/v2/*.db-wal
+backend/data/v2/*.db-shm
+frontend/node_modules/
+frontend/dist/
+frontend/*.zip
+frontend/.figma/*
+!frontend/.figma/make/
+frontend/.figma/make/*
+!frontend/.figma/make/site.json
+# Oversized >100 MB offline SCADA CSVs (loaded into PostgreSQL via offline ETL; kept locally)
+backend/data/processed/telangana_water_data.csv
+backend/data/water_level_and_dicharge_scada_hourly_telangana_2026.csv

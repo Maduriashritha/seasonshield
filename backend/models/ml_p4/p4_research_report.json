@@ -1,0 +1,4788 @@
+{
+  "experiment_version": "4.0.0-p4-experimental",
+  "generated_at_utc": "2026-12-18T20:17:08.526451+00:00",
+  "temporal_scope": "STRICTLY 2010-2023 (2024-2025 completely excluded from load/eval/tuning)",
+  "expanding_cv_folds": [
+    {
+      "name": "fold1_val_2016_2017",
+      "train_end": 2015,
+      "val_years": [
+        2016,
+        2017
+      ]
+    },
+    {
+      "name": "fold2_val_2018_2019",
+      "train_end": 2017,
+      "val_years": [
+        2018,
+        2019
+      ]
+    },
+    {
+      "name": "fold3_val_2020_2021",
+      "train_end": 2019,
+      "val_years": [
+        2020,
+        2021
+      ]
+    },
+    {
+      "name": "fold4_val_2022_2023",
+      "train_end": 2021,
+      "val_years": [
+        2022,
+        2023
+      ]
+    }
+  ],
+  "dynamic_feature_nulls_in_kharif": 0,
+  "environment": {
+    "python": "3.12.14",
+    "sklearn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6"
+  },
+  "feature_groups": {
+    "A_p3_baseline": 30,
+    "atmos": [
+      "pres_1d",
+      "pres_3d_drop",
+      "pres_7d_anom",
+      "dewpoint_1d",
+      "dewpoint_depression_1d",
+      "wind_max_1d",
+      "wind_gust_3d_max",
+      "wind_u_sin",
+      "wind_v_cos",
+      "vpd_max_1d",
+      "vpd_7d_mean",
+      "om_rh_7d_mean"
+    ],
+    "soil_moisture": [
+      "sm_0_7cm_1d",
+      "sm_7_28cm_1d",
+      "sm_0_7cm_7d_mean",
+      "sm_0_7cm_3d_delta",
+      "sm_root_gradient"
+    ],
+    "enso": [
+      "oni_lag1m",
+      "oni_lag2m"
+    ],
+    "iod": [
+      "dmi_lag1m",
+      "dmi_lag2m"
+    ],
+    "mjo": [
+      "mjo_rmm1_lag1d",
+      "mjo_rmm2_lag1d",
+      "mjo_amp_lag1d",
+      "mjo_phase_sin",
+      "mjo_phase_cos"
+    ]
+  },
+  "ablations": {
+    "excess_rain_7d": {
+      "ablation_model": "random_forest_unweighted",
+      "sets": {
+        "A_p3_baseline_30f": {
+          "mean_pr_auc": 0.1593,
+          "std_pr_auc": 0.1348,
+          "stability_score": 0.0919,
+          "mean_roc_auc": 0.7231,
+          "mean_brier": 0.0462,
+          "mean_bss": 0.0481,
+          "oof_unique_probs": 1458,
+          "fit_cv_seconds": 5.9,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 30,
+              "pr_auc": 0.0595,
+              "roc_auc": 0.6348,
+              "brier": 0.0311,
+              "bss": 0.0088,
+              "unique_probs": 793
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 30,
+              "pr_auc": 0.0747,
+              "roc_auc": 0.7965,
+              "brier": 0.0212,
+              "bss": 0.0235,
+              "unique_probs": 740
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 30,
+              "pr_auc": 0.1128,
+              "roc_auc": 0.602,
+              "brier": 0.0688,
+              "bss": 0.0254,
+              "unique_probs": 961
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 30,
+              "pr_auc": 0.3903,
+              "roc_auc": 0.859,
+              "brier": 0.0638,
+              "bss": 0.1346,
+              "unique_probs": 1065
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0638,
+            "raw_ece_22_23": 0.0377,
+            "platt_brier_22_23": 0.0661,
+            "platt_bss_22_23": 0.0909,
+            "platt_ece_22_23": 0.0254,
+            "platt_pr_auc_22_23": 0.3903,
+            "platt_roc_auc_22_23": 0.859,
+            "platt_unique_probs_22_23": 1065,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0521,
+                "obs_rate": 0.0776
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.1,
+              "f1": 0.4656,
+              "precision": 0.4535,
+              "recall": 0.4784
+            },
+            "platt_coef": 0.5092,
+            "platt_intercept": -1.1162
+          },
+          "delta_stability_vs_A": 0.0
+        },
+        "B_p3_plus_atmos_42f": {
+          "mean_pr_auc": 0.1624,
+          "std_pr_auc": 0.1343,
+          "stability_score": 0.0953,
+          "mean_roc_auc": 0.7237,
+          "mean_brier": 0.0462,
+          "mean_bss": 0.0493,
+          "oof_unique_probs": 1436,
+          "fit_cv_seconds": 6.56,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 42,
+              "pr_auc": 0.0684,
+              "roc_auc": 0.6216,
+              "brier": 0.0311,
+              "bss": 0.0105,
+              "unique_probs": 769
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 42,
+              "pr_auc": 0.08,
+              "roc_auc": 0.815,
+              "brier": 0.0211,
+              "bss": 0.0281,
+              "unique_probs": 742
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 42,
+              "pr_auc": 0.1076,
+              "roc_auc": 0.6007,
+              "brier": 0.069,
+              "bss": 0.0221,
+              "unique_probs": 953
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 42,
+              "pr_auc": 0.3938,
+              "roc_auc": 0.8573,
+              "brier": 0.0637,
+              "bss": 0.1363,
+              "unique_probs": 1062
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0637,
+            "raw_ece_22_23": 0.0378,
+            "platt_brier_22_23": 0.0657,
+            "platt_bss_22_23": 0.097,
+            "platt_ece_22_23": 0.025,
+            "platt_pr_auc_22_23": 0.3938,
+            "platt_roc_auc_22_23": 0.8573,
+            "platt_unique_probs_22_23": 1079,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0525,
+                "obs_rate": 0.0776
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.11,
+              "f1": 0.4713,
+              "precision": 0.4936,
+              "recall": 0.451
+            },
+            "platt_coef": 0.5388,
+            "platt_intercept": -1.0172
+          },
+          "delta_stability_vs_A": 0.0034
+        },
+        "C_p3_plus_soil_moisture_35f": {
+          "mean_pr_auc": 0.1652,
+          "std_pr_auc": 0.1381,
+          "stability_score": 0.0962,
+          "mean_roc_auc": 0.7268,
+          "mean_brier": 0.0462,
+          "mean_bss": 0.0492,
+          "oof_unique_probs": 1446,
+          "fit_cv_seconds": 6.16,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 35,
+              "pr_auc": 0.071,
+              "roc_auc": 0.6374,
+              "brier": 0.0309,
+              "bss": 0.0145,
+              "unique_probs": 775
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 35,
+              "pr_auc": 0.0735,
+              "roc_auc": 0.7993,
+              "brier": 0.0212,
+              "bss": 0.0239,
+              "unique_probs": 760
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 35,
+              "pr_auc": 0.1138,
+              "roc_auc": 0.6149,
+              "brier": 0.0686,
+              "bss": 0.0269,
+              "unique_probs": 974
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 35,
+              "pr_auc": 0.4025,
+              "roc_auc": 0.8556,
+              "brier": 0.064,
+              "bss": 0.1314,
+              "unique_probs": 1085
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.064,
+            "raw_ece_22_23": 0.0377,
+            "platt_brier_22_23": 0.0656,
+            "platt_bss_22_23": 0.0978,
+            "platt_ece_22_23": 0.0246,
+            "platt_pr_auc_22_23": 0.4025,
+            "platt_roc_auc_22_23": 0.8556,
+            "platt_unique_probs_22_23": 1128,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.053,
+                "obs_rate": 0.0776
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.1,
+              "f1": 0.4704,
+              "precision": 0.4137,
+              "recall": 0.5451
+            },
+            "platt_coef": 0.5595,
+            "platt_intercept": -0.9459
+          },
+          "delta_stability_vs_A": 0.0043
+        },
+        "D_p3_plus_enso_32f": {
+          "mean_pr_auc": 0.1586,
+          "std_pr_auc": 0.1384,
+          "stability_score": 0.0893,
+          "mean_roc_auc": 0.7222,
+          "mean_brier": 0.0464,
+          "mean_bss": 0.0458,
+          "oof_unique_probs": 1387,
+          "fit_cv_seconds": 6.44,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 32,
+              "pr_auc": 0.0479,
+              "roc_auc": 0.6306,
+              "brier": 0.0313,
+              "bss": 0.0027,
+              "unique_probs": 751
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 32,
+              "pr_auc": 0.0836,
+              "roc_auc": 0.806,
+              "brier": 0.021,
+              "bss": 0.0316,
+              "unique_probs": 740
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 32,
+              "pr_auc": 0.1072,
+              "roc_auc": 0.5948,
+              "brier": 0.069,
+              "bss": 0.0223,
+              "unique_probs": 933
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 32,
+              "pr_auc": 0.3955,
+              "roc_auc": 0.8574,
+              "brier": 0.0644,
+              "bss": 0.1267,
+              "unique_probs": 1060
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0644,
+            "raw_ece_22_23": 0.0385,
+            "platt_brier_22_23": 0.0661,
+            "platt_bss_22_23": 0.0922,
+            "platt_ece_22_23": 0.0243,
+            "platt_pr_auc_22_23": 0.3955,
+            "platt_roc_auc_22_23": 0.8574,
+            "platt_unique_probs_22_23": 1090,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0532,
+                "obs_rate": 0.0776
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.09,
+              "f1": 0.4464,
+              "precision": 0.3568,
+              "recall": 0.5961
+            },
+            "platt_coef": 0.5354,
+            "platt_intercept": -1.0152
+          },
+          "delta_stability_vs_A": -0.0026
+        },
+        "E_p3_plus_iod_32f": {
+          "mean_pr_auc": 0.1734,
+          "std_pr_auc": 0.1402,
+          "stability_score": 0.1033,
+          "mean_roc_auc": 0.7331,
+          "mean_brier": 0.0463,
+          "mean_bss": 0.05,
+          "oof_unique_probs": 1393,
+          "fit_cv_seconds": 6.76,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 32,
+              "pr_auc": 0.0554,
+              "roc_auc": 0.6747,
+              "brier": 0.0311,
+              "bss": 0.0088,
+              "unique_probs": 970
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 32,
+              "pr_auc": 0.1025,
+              "roc_auc": 0.813,
+              "brier": 0.0208,
+              "bss": 0.0431,
+              "unique_probs": 802
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 32,
+              "pr_auc": 0.1233,
+              "roc_auc": 0.5891,
+              "brier": 0.0691,
+              "bss": 0.0198,
+              "unique_probs": 858
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 32,
+              "pr_auc": 0.4125,
+              "roc_auc": 0.8558,
+              "brier": 0.0643,
+              "bss": 0.1282,
+              "unique_probs": 1017
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0643,
+            "raw_ece_22_23": 0.0387,
+            "platt_brier_22_23": 0.0672,
+            "platt_bss_22_23": 0.0759,
+            "platt_ece_22_23": 0.0282,
+            "platt_pr_auc_22_23": 0.4125,
+            "platt_roc_auc_22_23": 0.8558,
+            "platt_unique_probs_22_23": 949,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0494,
+                "obs_rate": 0.0776
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.09,
+              "f1": 0.459,
+              "precision": 0.4807,
+              "recall": 0.4392
+            },
+            "platt_coef": 0.4752,
+            "platt_intercept": -1.2907
+          },
+          "delta_stability_vs_A": 0.0114
+        },
+        "F_p3_plus_mjo_35f": {
+          "mean_pr_auc": 0.1842,
+          "std_pr_auc": 0.1618,
+          "stability_score": 0.1033,
+          "mean_roc_auc": 0.7366,
+          "mean_brier": 0.0452,
+          "mean_bss": 0.0625,
+          "oof_unique_probs": 1513,
+          "fit_cv_seconds": 6.83,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 35,
+              "pr_auc": 0.0851,
+              "roc_auc": 0.6693,
+              "brier": 0.0306,
+              "bss": 0.0237,
+              "unique_probs": 791
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 35,
+              "pr_auc": 0.0673,
+              "roc_auc": 0.7838,
+              "brier": 0.0213,
+              "bss": 0.0185,
+              "unique_probs": 653
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 35,
+              "pr_auc": 0.1222,
+              "roc_auc": 0.6063,
+              "brier": 0.0683,
+              "bss": 0.0321,
+              "unique_probs": 1034
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 35,
+              "pr_auc": 0.4623,
+              "roc_auc": 0.8871,
+              "brier": 0.0608,
+              "bss": 0.1756,
+              "unique_probs": 1085
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0608,
+            "raw_ece_22_23": 0.0357,
+            "platt_brier_22_23": 0.0632,
+            "platt_bss_22_23": 0.1315,
+            "platt_ece_22_23": 0.0238,
+            "platt_pr_auc_22_23": 0.4623,
+            "platt_roc_auc_22_23": 0.8871,
+            "platt_unique_probs_22_23": 1167,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3282,
+                "mean_pred": 0.0536,
+                "obs_rate": 0.0774
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 6,
+                "mean_pred": 0.2031,
+                "obs_rate": 0.1667
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.11,
+              "f1": 0.5546,
+              "precision": 0.4853,
+              "recall": 0.6471
+            },
+            "platt_coef": 0.5984,
+            "platt_intercept": -0.8295
+          },
+          "delta_stability_vs_A": 0.0114
+        },
+        "G_p3_plus_climate_combined_39f": {
+          "mean_pr_auc": 0.1985,
+          "std_pr_auc": 0.1786,
+          "stability_score": 0.1092,
+          "mean_roc_auc": 0.75,
+          "mean_brier": 0.0456,
+          "mean_bss": 0.0595,
+          "oof_unique_probs": 1426,
+          "fit_cv_seconds": 7.68,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 39,
+              "pr_auc": 0.077,
+              "roc_auc": 0.7298,
+              "brier": 0.0307,
+              "bss": 0.0233,
+              "unique_probs": 972
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 39,
+              "pr_auc": 0.0843,
+              "roc_auc": 0.7978,
+              "brier": 0.021,
+              "bss": 0.0316,
+              "unique_probs": 684
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 39,
+              "pr_auc": 0.1265,
+              "roc_auc": 0.5877,
+              "brier": 0.069,
+              "bss": 0.0226,
+              "unique_probs": 885
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 39,
+              "pr_auc": 0.5061,
+              "roc_auc": 0.8847,
+              "brier": 0.0619,
+              "bss": 0.1605,
+              "unique_probs": 1072
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0619,
+            "raw_ece_22_23": 0.0361,
+            "platt_brier_22_23": 0.0641,
+            "platt_bss_22_23": 0.119,
+            "platt_ece_22_23": 0.0232,
+            "platt_pr_auc_22_23": 0.5061,
+            "platt_roc_auc_22_23": 0.8847,
+            "platt_unique_probs_22_23": 1120,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3286,
+                "mean_pred": 0.0543,
+                "obs_rate": 0.0773
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 2,
+                "mean_pred": 0.2034,
+                "obs_rate": 0.5
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.11,
+              "f1": 0.5579,
+              "precision": 0.5404,
+              "recall": 0.5765
+            },
+            "platt_coef": 0.5998,
+            "platt_intercept": -0.8444
+          },
+          "delta_stability_vs_A": 0.0173
+        },
+        "H_p3_plus_all_p4_56f": {
+          "mean_pr_auc": 0.1921,
+          "std_pr_auc": 0.1751,
+          "stability_score": 0.1046,
+          "mean_roc_auc": 0.758,
+          "mean_brier": 0.0457,
+          "mean_bss": 0.0579,
+          "oof_unique_probs": 1403,
+          "fit_cv_seconds": 10.09,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 56,
+              "pr_auc": 0.0799,
+              "roc_auc": 0.7522,
+              "brier": 0.0305,
+              "bss": 0.0278,
+              "unique_probs": 994
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 56,
+              "pr_auc": 0.0752,
+              "roc_auc": 0.7927,
+              "brier": 0.0211,
+              "bss": 0.0278,
+              "unique_probs": 676
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 56,
+              "pr_auc": 0.1194,
+              "roc_auc": 0.6027,
+              "brier": 0.0688,
+              "bss": 0.0247,
+              "unique_probs": 907
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 56,
+              "pr_auc": 0.494,
+              "roc_auc": 0.8844,
+              "brier": 0.0626,
+              "bss": 0.1513,
+              "unique_probs": 1061
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0626,
+            "raw_ece_22_23": 0.0369,
+            "platt_brier_22_23": 0.0632,
+            "platt_bss_22_23": 0.1314,
+            "platt_ece_22_23": 0.0237,
+            "platt_pr_auc_22_23": 0.494,
+            "platt_roc_auc_22_23": 0.8844,
+            "platt_unique_probs_22_23": 1163,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3272,
+                "mean_pred": 0.053,
+                "obs_rate": 0.0755
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 16,
+                "mean_pred": 0.2177,
+                "obs_rate": 0.5
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.11,
+              "f1": 0.5653,
+              "precision": 0.5197,
+              "recall": 0.6196
+            },
+            "platt_coef": 0.6992,
+            "platt_intercept": -0.5446
+          },
+          "delta_stability_vs_A": 0.0127
+        },
+        "I_p3_selected_top25_infold": {
+          "mean_pr_auc": 0.1912,
+          "std_pr_auc": 0.1799,
+          "stability_score": 0.1012,
+          "mean_roc_auc": 0.742,
+          "mean_brier": 0.0454,
+          "mean_bss": 0.0596,
+          "oof_unique_probs": 1554,
+          "fit_cv_seconds": 17.27,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 25,
+              "pr_auc": 0.0902,
+              "roc_auc": 0.749,
+              "brier": 0.0306,
+              "bss": 0.0235,
+              "unique_probs": 1090
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 25,
+              "pr_auc": 0.0566,
+              "roc_auc": 0.7571,
+              "brier": 0.0214,
+              "bss": 0.0163,
+              "unique_probs": 650
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 25,
+              "pr_auc": 0.1173,
+              "roc_auc": 0.5764,
+              "brier": 0.069,
+              "bss": 0.0214,
+              "unique_probs": 897
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 25,
+              "pr_auc": 0.5006,
+              "roc_auc": 0.8854,
+              "brier": 0.0607,
+              "bss": 0.1771,
+              "unique_probs": 1107
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0607,
+            "raw_ece_22_23": 0.0332,
+            "platt_brier_22_23": 0.0654,
+            "platt_bss_22_23": 0.1009,
+            "platt_ece_22_23": 0.0247,
+            "platt_pr_auc_22_23": 0.5006,
+            "platt_roc_auc_22_23": 0.8854,
+            "platt_unique_probs_22_23": 996,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0529,
+                "obs_rate": 0.0776
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.09,
+              "f1": 0.584,
+              "precision": 0.5,
+              "recall": 0.702
+            },
+            "platt_coef": 0.5001,
+            "platt_intercept": -1.2143
+          },
+          "consensus_selected_features": [
+            "dmi_lag2m",
+            "doy_cos",
+            "mjo_rmm2_lag1d",
+            "dmi_lag1m",
+            "rain_3d_sum",
+            "tmax_14d_max",
+            "doy_sin",
+            "solar_7d_mean",
+            "tmin_7d_mean",
+            "rain_1d",
+            "mjo_phase_sin",
+            "rh_14d_trend",
+            "mjo_rmm1_lag1d",
+            "water_balance_30d",
+            "wind_gust_3d_max",
+            "latitude",
+            "mjo_amp_lag1d",
+            "rain_30d_sum",
+            "oni_lag2m",
+            "rain_30d_wet_days",
+            "vpd_7d_mean",
+            "oni_lag1m"
+          ],
+          "delta_stability_vs_A": 0.0093
+        }
+      }
+    },
+    "excess_rain_14d": {
+      "ablation_model": "random_forest_unweighted",
+      "sets": {
+        "A_p3_baseline_30f": {
+          "mean_pr_auc": 0.1613,
+          "std_pr_auc": 0.1226,
+          "stability_score": 0.1,
+          "mean_roc_auc": 0.6621,
+          "mean_brier": 0.0607,
+          "mean_bss": 0.0388,
+          "oof_unique_probs": 1737,
+          "fit_cv_seconds": 8.5,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 30,
+              "pr_auc": 0.0834,
+              "roc_auc": 0.6308,
+              "brier": 0.048,
+              "bss": 0.0119,
+              "unique_probs": 936
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 30,
+              "pr_auc": 0.0418,
+              "roc_auc": 0.6151,
+              "brier": 0.0283,
+              "bss": -0.018,
+              "unique_probs": 840
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 30,
+              "pr_auc": 0.1593,
+              "roc_auc": 0.5454,
+              "brier": 0.0871,
+              "bss": 0.0401,
+              "unique_probs": 1146
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 30,
+              "pr_auc": 0.3607,
+              "roc_auc": 0.8571,
+              "brier": 0.0795,
+              "bss": 0.1214,
+              "unique_probs": 1156
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0795,
+            "raw_ece_22_23": 0.0488,
+            "platt_brier_22_23": 0.0837,
+            "platt_bss_22_23": 0.055,
+            "platt_ece_22_23": 0.0322,
+            "platt_pr_auc_22_23": 0.3607,
+            "platt_roc_auc_22_23": 0.8571,
+            "platt_unique_probs_22_23": 900,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0642,
+                "obs_rate": 0.0964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.08,
+              "f1": 0.3976,
+              "precision": 0.2916,
+              "recall": 0.6246
+            },
+            "platt_coef": 0.277,
+            "platt_intercept": -1.7068
+          },
+          "delta_stability_vs_A": 0.0
+        },
+        "B_p3_plus_atmos_42f": {
+          "mean_pr_auc": 0.1734,
+          "std_pr_auc": 0.125,
+          "stability_score": 0.1109,
+          "mean_roc_auc": 0.6833,
+          "mean_brier": 0.0602,
+          "mean_bss": 0.0468,
+          "oof_unique_probs": 1723,
+          "fit_cv_seconds": 8.86,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 42,
+              "pr_auc": 0.1044,
+              "roc_auc": 0.6627,
+              "brier": 0.0474,
+              "bss": 0.0246,
+              "unique_probs": 881
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 42,
+              "pr_auc": 0.0476,
+              "roc_auc": 0.6281,
+              "brier": 0.028,
+              "bss": -0.0095,
+              "unique_probs": 822
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 42,
+              "pr_auc": 0.1639,
+              "roc_auc": 0.5714,
+              "brier": 0.0868,
+              "bss": 0.0434,
+              "unique_probs": 1140
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 42,
+              "pr_auc": 0.3778,
+              "roc_auc": 0.8708,
+              "brier": 0.0788,
+              "bss": 0.1288,
+              "unique_probs": 1180
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0788,
+            "raw_ece_22_23": 0.0482,
+            "platt_brier_22_23": 0.0816,
+            "platt_bss_22_23": 0.0792,
+            "platt_ece_22_23": 0.029,
+            "platt_pr_auc_22_23": 0.3778,
+            "platt_roc_auc_22_23": 0.8708,
+            "platt_unique_probs_22_23": 1101,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0674,
+                "obs_rate": 0.0964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.09,
+              "f1": 0.4454,
+              "precision": 0.3323,
+              "recall": 0.6751
+            },
+            "platt_coef": 0.3931,
+            "platt_intercept": -1.3063
+          },
+          "delta_stability_vs_A": 0.0109
+        },
+        "C_p3_plus_soil_moisture_35f": {
+          "mean_pr_auc": 0.1769,
+          "std_pr_auc": 0.1447,
+          "stability_score": 0.1046,
+          "mean_roc_auc": 0.6715,
+          "mean_brier": 0.0605,
+          "mean_bss": 0.0416,
+          "oof_unique_probs": 1660,
+          "fit_cv_seconds": 8.49,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 35,
+              "pr_auc": 0.0896,
+              "roc_auc": 0.6565,
+              "brier": 0.0477,
+              "bss": 0.0173,
+              "unique_probs": 889
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 35,
+              "pr_auc": 0.0413,
+              "roc_auc": 0.6061,
+              "brier": 0.0283,
+              "bss": -0.0175,
+              "unique_probs": 848
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 35,
+              "pr_auc": 0.1601,
+              "roc_auc": 0.5507,
+              "brier": 0.0871,
+              "bss": 0.04,
+              "unique_probs": 1135
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 35,
+              "pr_auc": 0.4166,
+              "roc_auc": 0.8726,
+              "brier": 0.079,
+              "bss": 0.1264,
+              "unique_probs": 1127
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.079,
+            "raw_ece_22_23": 0.0501,
+            "platt_brier_22_23": 0.0827,
+            "platt_bss_22_23": 0.0662,
+            "platt_ece_22_23": 0.0309,
+            "platt_pr_auc_22_23": 0.4166,
+            "platt_roc_auc_22_23": 0.8726,
+            "platt_unique_probs_22_23": 972,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0655,
+                "obs_rate": 0.0964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.09,
+              "f1": 0.439,
+              "precision": 0.3701,
+              "recall": 0.5394
+            },
+            "platt_coef": 0.3353,
+            "platt_intercept": -1.5067
+          },
+          "delta_stability_vs_A": 0.0046
+        },
+        "D_p3_plus_enso_32f": {
+          "mean_pr_auc": 0.1671,
+          "std_pr_auc": 0.1452,
+          "stability_score": 0.0945,
+          "mean_roc_auc": 0.6562,
+          "mean_brier": 0.0608,
+          "mean_bss": 0.0381,
+          "oof_unique_probs": 1608,
+          "fit_cv_seconds": 8.23,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 32,
+              "pr_auc": 0.0666,
+              "roc_auc": 0.6065,
+              "brier": 0.0484,
+              "bss": 0.0036,
+              "unique_probs": 857
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 32,
+              "pr_auc": 0.0428,
+              "roc_auc": 0.6002,
+              "brier": 0.0281,
+              "bss": -0.0118,
+              "unique_probs": 817
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 32,
+              "pr_auc": 0.1501,
+              "roc_auc": 0.5461,
+              "brier": 0.0879,
+              "bss": 0.031,
+              "unique_probs": 1089
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 32,
+              "pr_auc": 0.4089,
+              "roc_auc": 0.8721,
+              "brier": 0.0787,
+              "bss": 0.1297,
+              "unique_probs": 1132
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0787,
+            "raw_ece_22_23": 0.0503,
+            "platt_brier_22_23": 0.084,
+            "platt_bss_22_23": 0.0522,
+            "platt_ece_22_23": 0.0347,
+            "platt_pr_auc_22_23": 0.4089,
+            "platt_roc_auc_22_23": 0.8721,
+            "platt_unique_probs_22_23": 831,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0617,
+                "obs_rate": 0.0964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.08,
+              "f1": 0.4452,
+              "precision": 0.353,
+              "recall": 0.6025
+            },
+            "platt_coef": 0.2623,
+            "platt_intercept": -1.7872
+          },
+          "delta_stability_vs_A": -0.0055
+        },
+        "E_p3_plus_iod_32f": {
+          "mean_pr_auc": 0.1624,
+          "std_pr_auc": 0.1271,
+          "stability_score": 0.0988,
+          "mean_roc_auc": 0.6858,
+          "mean_brier": 0.0615,
+          "mean_bss": 0.032,
+          "oof_unique_probs": 1696,
+          "fit_cv_seconds": 8.11,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 32,
+              "pr_auc": 0.075,
+              "roc_auc": 0.6538,
+              "brier": 0.0477,
+              "bss": 0.0174,
+              "unique_probs": 1183
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 32,
+              "pr_auc": 0.063,
+              "roc_auc": 0.6772,
+              "brier": 0.0281,
+              "bss": -0.0122,
+              "unique_probs": 889
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 32,
+              "pr_auc": 0.1339,
+              "roc_auc": 0.5576,
+              "brier": 0.089,
+              "bss": 0.0183,
+              "unique_probs": 994
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 32,
+              "pr_auc": 0.3776,
+              "roc_auc": 0.8545,
+              "brier": 0.081,
+              "bss": 0.1046,
+              "unique_probs": 1086
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.081,
+            "raw_ece_22_23": 0.0529,
+            "platt_brier_22_23": 0.0846,
+            "platt_bss_22_23": 0.0455,
+            "platt_ece_22_23": 0.0343,
+            "platt_pr_auc_22_23": 0.3776,
+            "platt_roc_auc_22_23": 0.8545,
+            "platt_unique_probs_22_23": 776,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0621,
+                "obs_rate": 0.0964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.08,
+              "f1": 0.4194,
+              "precision": 0.3527,
+              "recall": 0.5174
+            },
+            "platt_coef": 0.2783,
+            "platt_intercept": -1.7528
+          },
+          "delta_stability_vs_A": -0.0012
+        },
+        "F_p3_plus_mjo_35f": {
+          "mean_pr_auc": 0.2101,
+          "std_pr_auc": 0.1832,
+          "stability_score": 0.1185,
+          "mean_roc_auc": 0.6864,
+          "mean_brier": 0.0591,
+          "mean_bss": 0.059,
+          "oof_unique_probs": 1712,
+          "fit_cv_seconds": 8.41,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 35,
+              "pr_auc": 0.1015,
+              "roc_auc": 0.6948,
+              "brier": 0.0474,
+              "bss": 0.025,
+              "unique_probs": 795
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 35,
+              "pr_auc": 0.0372,
+              "roc_auc": 0.5856,
+              "brier": 0.0282,
+              "bss": -0.0163,
+              "unique_probs": 807
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 35,
+              "pr_auc": 0.1881,
+              "roc_auc": 0.5424,
+              "brier": 0.0861,
+              "bss": 0.0508,
+              "unique_probs": 1184
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 35,
+              "pr_auc": 0.5136,
+              "roc_auc": 0.9226,
+              "brier": 0.0745,
+              "bss": 0.1767,
+              "unique_probs": 1162
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0745,
+            "raw_ece_22_23": 0.0462,
+            "platt_brier_22_23": 0.0803,
+            "platt_bss_22_23": 0.0939,
+            "platt_ece_22_23": 0.0274,
+            "platt_pr_auc_22_23": 0.5136,
+            "platt_roc_auc_22_23": 0.9226,
+            "platt_unique_probs_22_23": 1075,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0691,
+                "obs_rate": 0.0964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.09,
+              "f1": 0.564,
+              "precision": 0.4281,
+              "recall": 0.8265
+            },
+            "platt_coef": 0.3732,
+            "platt_intercept": -1.364
+          },
+          "delta_stability_vs_A": 0.0185
+        },
+        "G_p3_plus_climate_combined_39f": {
+          "mean_pr_auc": 0.1959,
+          "std_pr_auc": 0.1743,
+          "stability_score": 0.1087,
+          "mean_roc_auc": 0.6772,
+          "mean_brier": 0.0599,
+          "mean_bss": 0.0512,
+          "oof_unique_probs": 1631,
+          "fit_cv_seconds": 16.24,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 39,
+              "pr_auc": 0.0793,
+              "roc_auc": 0.6708,
+              "brier": 0.0476,
+              "bss": 0.0204,
+              "unique_probs": 1073
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 39,
+              "pr_auc": 0.0512,
+              "roc_auc": 0.5861,
+              "brier": 0.0279,
+              "bss": -0.003,
+              "unique_probs": 844
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 39,
+              "pr_auc": 0.164,
+              "roc_auc": 0.5352,
+              "brier": 0.0887,
+              "bss": 0.0222,
+              "unique_probs": 958
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 39,
+              "pr_auc": 0.489,
+              "roc_auc": 0.9166,
+              "brier": 0.0755,
+              "bss": 0.165,
+              "unique_probs": 1209
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0755,
+            "raw_ece_22_23": 0.0451,
+            "platt_brier_22_23": 0.0836,
+            "platt_bss_22_23": 0.0559,
+            "platt_ece_22_23": 0.0314,
+            "platt_pr_auc_22_23": 0.489,
+            "platt_roc_auc_22_23": 0.9166,
+            "platt_unique_probs_22_23": 755,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.065,
+                "obs_rate": 0.0964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.08,
+              "f1": 0.5566,
+              "precision": 0.439,
+              "recall": 0.7603
+            },
+            "platt_coef": 0.2584,
+            "platt_intercept": -1.8195
+          },
+          "delta_stability_vs_A": 0.0087
+        },
+        "H_p3_plus_all_p4_56f": {
+          "mean_pr_auc": 0.2161,
+          "std_pr_auc": 0.1917,
+          "stability_score": 0.1202,
+          "mean_roc_auc": 0.6904,
+          "mean_brier": 0.0599,
+          "mean_bss": 0.0546,
+          "oof_unique_probs": 1563,
+          "fit_cv_seconds": 16.71,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 56,
+              "pr_auc": 0.0916,
+              "roc_auc": 0.7003,
+              "brier": 0.047,
+              "bss": 0.0318,
+              "unique_probs": 1068
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 56,
+              "pr_auc": 0.0671,
+              "roc_auc": 0.5955,
+              "brier": 0.0275,
+              "bss": 0.0091,
+              "unique_probs": 863
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 56,
+              "pr_auc": 0.1632,
+              "roc_auc": 0.5477,
+              "brier": 0.0884,
+              "bss": 0.0256,
+              "unique_probs": 963
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 56,
+              "pr_auc": 0.5424,
+              "roc_auc": 0.9181,
+              "brier": 0.0767,
+              "bss": 0.1518,
+              "unique_probs": 1179
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0767,
+            "raw_ece_22_23": 0.0471,
+            "platt_brier_22_23": 0.0821,
+            "platt_bss_22_23": 0.0738,
+            "platt_ece_22_23": 0.0304,
+            "platt_pr_auc_22_23": 0.5424,
+            "platt_roc_auc_22_23": 0.9181,
+            "platt_unique_probs_22_23": 908,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.066,
+                "obs_rate": 0.0964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.09,
+              "f1": 0.5443,
+              "precision": 0.4589,
+              "recall": 0.6688
+            },
+            "platt_coef": 0.3691,
+            "platt_intercept": -1.4613
+          },
+          "delta_stability_vs_A": 0.0202
+        },
+        "I_p3_selected_top25_infold": {
+          "mean_pr_auc": 0.1969,
+          "std_pr_auc": 0.1699,
+          "stability_score": 0.1119,
+          "mean_roc_auc": 0.6853,
+          "mean_brier": 0.0602,
+          "mean_bss": 0.0469,
+          "oof_unique_probs": 1654,
+          "fit_cv_seconds": 16.45,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 25,
+              "pr_auc": 0.092,
+              "roc_auc": 0.6916,
+              "brier": 0.0474,
+              "bss": 0.0248,
+              "unique_probs": 1129
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 25,
+              "pr_auc": 0.049,
+              "roc_auc": 0.5846,
+              "brier": 0.028,
+              "bss": -0.0091,
+              "unique_probs": 889
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 25,
+              "pr_auc": 0.1642,
+              "roc_auc": 0.5601,
+              "brier": 0.089,
+              "bss": 0.0188,
+              "unique_probs": 886
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 25,
+              "pr_auc": 0.4823,
+              "roc_auc": 0.9047,
+              "brier": 0.0766,
+              "bss": 0.1531,
+              "unique_probs": 1197
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0766,
+            "raw_ece_22_23": 0.0455,
+            "platt_brier_22_23": 0.0834,
+            "platt_bss_22_23": 0.0587,
+            "platt_ece_22_23": 0.0301,
+            "platt_pr_auc_22_23": 0.4823,
+            "platt_roc_auc_22_23": 0.9047,
+            "platt_unique_probs_22_23": 757,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0663,
+                "obs_rate": 0.0964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.08,
+              "f1": 0.5069,
+              "precision": 0.3687,
+              "recall": 0.8107
+            },
+            "platt_coef": 0.2829,
+            "platt_intercept": -1.7246
+          },
+          "consensus_selected_features": [
+            "dmi_lag2m",
+            "mjo_rmm2_lag1d",
+            "doy_cos",
+            "dmi_lag1m",
+            "latitude",
+            "water_balance_30d",
+            "tmax_14d_max",
+            "doy_sin",
+            "oni_lag2m",
+            "mjo_rmm1_lag1d",
+            "rain_30d_sum",
+            "rh_7d_mean",
+            "water_balance_14d",
+            "oni_lag1m",
+            "tmin_7d_mean",
+            "rain_14d_max",
+            "solar_7d_mean",
+            "diurnal_range_7d",
+            "tmax_7d_mean",
+            "longitude",
+            "rain_30d_wet_days",
+            "mjo_phase_sin"
+          ],
+          "delta_stability_vs_A": 0.0119
+        }
+      }
+    },
+    "dry_spell_14d": {
+      "ablation_model": "logistic_regression",
+      "sets": {
+        "A_p3_baseline_30f": {
+          "mean_pr_auc": 0.4678,
+          "std_pr_auc": 0.1281,
+          "stability_score": 0.4037,
+          "mean_roc_auc": 0.6564,
+          "mean_brier": 0.2193,
+          "mean_bss": -0.1316,
+          "oof_unique_probs": 6612,
+          "fit_cv_seconds": 0.74,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 30,
+              "pr_auc": 0.4306,
+              "roc_auc": 0.6017,
+              "brier": 0.2501,
+              "bss": -0.3186,
+              "unique_probs": 2709
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 30,
+              "pr_auc": 0.5256,
+              "roc_auc": 0.6712,
+              "brier": 0.2292,
+              "bss": -0.0034,
+              "unique_probs": 2715
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 30,
+              "pr_auc": 0.2832,
+              "roc_auc": 0.6035,
+              "brier": 0.2087,
+              "bss": -0.2986,
+              "unique_probs": 2654
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 30,
+              "pr_auc": 0.6317,
+              "roc_auc": 0.7494,
+              "brier": 0.1894,
+              "bss": 0.0943,
+              "unique_probs": 2646
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1894,
+            "raw_ece_22_23": 0.1372,
+            "platt_brier_22_23": 0.1831,
+            "platt_bss_22_23": 0.1293,
+            "platt_ece_22_23": 0.0604,
+            "platt_pr_auc_22_23": 0.6317,
+            "platt_roc_auc_22_23": 0.7494,
+            "platt_unique_probs_22_23": 2049,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 1171,
+                "mean_pred": 0.1608,
+                "obs_rate": 0.1409
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 1898,
+                "mean_pred": 0.283,
+                "obs_rate": 0.3235
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 207,
+                "mean_pred": 0.4391,
+                "obs_rate": 0.8937
+              },
+              {
+                "bin": "0.6-0.8",
+                "n": 12,
+                "mean_pred": 0.6329,
+                "obs_rate": 1.0
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.26,
+              "f1": 0.5757,
+              "precision": 0.4963,
+              "recall": 0.6855
+            },
+            "platt_coef": 0.4889,
+            "platt_intercept": -0.9799
+          },
+          "delta_stability_vs_A": 0.0
+        },
+        "B_p3_plus_atmos_42f": {
+          "mean_pr_auc": 0.4657,
+          "std_pr_auc": 0.1277,
+          "stability_score": 0.4019,
+          "mean_roc_auc": 0.6781,
+          "mean_brier": 0.2227,
+          "mean_bss": -0.143,
+          "oof_unique_probs": 6904,
+          "fit_cv_seconds": 0.77,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 42,
+              "pr_auc": 0.3687,
+              "roc_auc": 0.6212,
+              "brier": 0.2607,
+              "bss": -0.3745,
+              "unique_probs": 2748
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 42,
+              "pr_auc": 0.5022,
+              "roc_auc": 0.6609,
+              "brier": 0.2497,
+              "bss": -0.093,
+              "unique_probs": 2771
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 42,
+              "pr_auc": 0.3337,
+              "roc_auc": 0.6656,
+              "brier": 0.1976,
+              "bss": -0.2293,
+              "unique_probs": 2686
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 42,
+              "pr_auc": 0.6582,
+              "roc_auc": 0.7648,
+              "brier": 0.1829,
+              "bss": 0.125,
+              "unique_probs": 2672
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1829,
+            "raw_ece_22_23": 0.1337,
+            "platt_brier_22_23": 0.181,
+            "platt_bss_22_23": 0.1396,
+            "platt_ece_22_23": 0.071,
+            "platt_pr_auc_22_23": 0.6582,
+            "platt_roc_auc_22_23": 0.7648,
+            "platt_unique_probs_22_23": 2079,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 1326,
+                "mean_pred": 0.1549,
+                "obs_rate": 0.1357
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 1754,
+                "mean_pred": 0.282,
+                "obs_rate": 0.3421
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 203,
+                "mean_pred": 0.4444,
+                "obs_rate": 0.9409
+              },
+              {
+                "bin": "0.6-0.8",
+                "n": 5,
+                "mean_pred": 0.6311,
+                "obs_rate": 1.0
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.26,
+              "f1": 0.5878,
+              "precision": 0.5286,
+              "recall": 0.6619
+            },
+            "platt_coef": 0.456,
+            "platt_intercept": -1.0296
+          },
+          "delta_stability_vs_A": -0.0018
+        },
+        "C_p3_plus_soil_moisture_35f": {
+          "mean_pr_auc": 0.4674,
+          "std_pr_auc": 0.1287,
+          "stability_score": 0.403,
+          "mean_roc_auc": 0.6572,
+          "mean_brier": 0.2177,
+          "mean_bss": -0.1222,
+          "oof_unique_probs": 6657,
+          "fit_cv_seconds": 0.6,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 35,
+              "pr_auc": 0.4381,
+              "roc_auc": 0.6006,
+              "brier": 0.2513,
+              "bss": -0.3251,
+              "unique_probs": 2734
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 35,
+              "pr_auc": 0.52,
+              "roc_auc": 0.6728,
+              "brier": 0.2269,
+              "bss": 0.007,
+              "unique_probs": 2724
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 35,
+              "pr_auc": 0.2791,
+              "roc_auc": 0.6029,
+              "brier": 0.2033,
+              "bss": -0.265,
+              "unique_probs": 2649
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 35,
+              "pr_auc": 0.6322,
+              "roc_auc": 0.7523,
+              "brier": 0.1893,
+              "bss": 0.0944,
+              "unique_probs": 2643
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1893,
+            "raw_ece_22_23": 0.1397,
+            "platt_brier_22_23": 0.1822,
+            "platt_bss_22_23": 0.1337,
+            "platt_ece_22_23": 0.061,
+            "platt_pr_auc_22_23": 0.6322,
+            "platt_roc_auc_22_23": 0.7523,
+            "platt_unique_probs_22_23": 2065,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 1135,
+                "mean_pred": 0.162,
+                "obs_rate": 0.1348
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 1911,
+                "mean_pred": 0.285,
+                "obs_rate": 0.3229
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 229,
+                "mean_pred": 0.438,
+                "obs_rate": 0.8428
+              },
+              {
+                "bin": "0.6-0.8",
+                "n": 13,
+                "mean_pred": 0.636,
+                "obs_rate": 1.0
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.29,
+              "f1": 0.5849,
+              "precision": 0.5457,
+              "recall": 0.6301
+            },
+            "platt_coef": 0.4861,
+            "platt_intercept": -0.9646
+          },
+          "delta_stability_vs_A": -0.0007
+        },
+        "D_p3_plus_enso_32f": {
+          "mean_pr_auc": 0.4838,
+          "std_pr_auc": 0.1516,
+          "stability_score": 0.408,
+          "mean_roc_auc": 0.6684,
+          "mean_brier": 0.2242,
+          "mean_bss": -0.1522,
+          "oof_unique_probs": 6729,
+          "fit_cv_seconds": 0.57,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 32,
+              "pr_auc": 0.4207,
+              "roc_auc": 0.5929,
+              "brier": 0.2695,
+              "bss": -0.4211,
+              "unique_probs": 2733
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 32,
+              "pr_auc": 0.5022,
+              "roc_auc": 0.6675,
+              "brier": 0.2363,
+              "bss": -0.0343,
+              "unique_probs": 2722
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 32,
+              "pr_auc": 0.2981,
+              "roc_auc": 0.6189,
+              "brier": 0.1969,
+              "bss": -0.2254,
+              "unique_probs": 2640
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 32,
+              "pr_auc": 0.7142,
+              "roc_auc": 0.7944,
+              "brier": 0.194,
+              "bss": 0.0719,
+              "unique_probs": 2700
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.194,
+            "raw_ece_22_23": 0.1957,
+            "platt_brier_22_23": 0.171,
+            "platt_bss_22_23": 0.1871,
+            "platt_ece_22_23": 0.0757,
+            "platt_pr_auc_22_23": 0.7142,
+            "platt_roc_auc_22_23": 0.7944,
+            "platt_unique_probs_22_23": 2135,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 992,
+                "mean_pred": 0.1587,
+                "obs_rate": 0.123
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 1882,
+                "mean_pred": 0.2856,
+                "obs_rate": 0.2614
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 393,
+                "mean_pred": 0.4586,
+                "obs_rate": 0.8677
+              },
+              {
+                "bin": "0.6-0.8",
+                "n": 21,
+                "mean_pred": 0.6611,
+                "obs_rate": 1.0
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.31,
+              "f1": 0.6347,
+              "precision": 0.6195,
+              "recall": 0.6506
+            },
+            "platt_coef": 0.4911,
+            "platt_intercept": -1.0157
+          },
+          "delta_stability_vs_A": 0.0043
+        },
+        "E_p3_plus_iod_32f": {
+          "mean_pr_auc": 0.4309,
+          "std_pr_auc": 0.117,
+          "stability_score": 0.3724,
+          "mean_roc_auc": 0.6398,
+          "mean_brier": 0.2277,
+          "mean_bss": -0.1762,
+          "oof_unique_probs": 6623,
+          "fit_cv_seconds": 0.57,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 32,
+              "pr_auc": 0.3429,
+              "roc_auc": 0.5606,
+              "brier": 0.2811,
+              "bss": -0.4821,
+              "unique_probs": 2738
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 32,
+              "pr_auc": 0.5018,
+              "roc_auc": 0.6569,
+              "brier": 0.2257,
+              "bss": 0.0123,
+              "unique_probs": 2691
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 32,
+              "pr_auc": 0.2948,
+              "roc_auc": 0.6155,
+              "brier": 0.21,
+              "bss": -0.3068,
+              "unique_probs": 2676
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 32,
+              "pr_auc": 0.5841,
+              "roc_auc": 0.7261,
+              "brier": 0.1941,
+              "bss": 0.0716,
+              "unique_probs": 2658
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1941,
+            "raw_ece_22_23": 0.1232,
+            "platt_brier_22_23": 0.191,
+            "platt_bss_22_23": 0.0919,
+            "platt_ece_22_23": 0.0672,
+            "platt_pr_auc_22_23": 0.5841,
+            "platt_roc_auc_22_23": 0.7261,
+            "platt_unique_probs_22_23": 1890,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 1002,
+                "mean_pred": 0.169,
+                "obs_rate": 0.1407
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 2221,
+                "mean_pred": 0.2762,
+                "obs_rate": 0.3494
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 65,
+                "mean_pred": 0.4441,
+                "obs_rate": 0.9077
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.25,
+              "f1": 0.5544,
+              "precision": 0.4713,
+              "recall": 0.6732
+            },
+            "platt_coef": 0.3876,
+            "platt_intercept": -0.9899
+          },
+          "delta_stability_vs_A": -0.0313
+        },
+        "F_p3_plus_mjo_35f": {
+          "mean_pr_auc": 0.4744,
+          "std_pr_auc": 0.1084,
+          "stability_score": 0.4202,
+          "mean_roc_auc": 0.6914,
+          "mean_brier": 0.2082,
+          "mean_bss": -0.0728,
+          "oof_unique_probs": 6660,
+          "fit_cv_seconds": 0.57,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 35,
+              "pr_auc": 0.4372,
+              "roc_auc": 0.6247,
+              "brier": 0.251,
+              "bss": -0.3231,
+              "unique_probs": 2722
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 35,
+              "pr_auc": 0.4954,
+              "roc_auc": 0.6949,
+              "brier": 0.2164,
+              "bss": 0.0527,
+              "unique_probs": 2656
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 35,
+              "pr_auc": 0.3325,
+              "roc_auc": 0.6685,
+              "brier": 0.1901,
+              "bss": -0.1826,
+              "unique_probs": 2660
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 35,
+              "pr_auc": 0.6326,
+              "roc_auc": 0.7774,
+              "brier": 0.1753,
+              "bss": 0.1617,
+              "unique_probs": 2638
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1753,
+            "raw_ece_22_23": 0.1032,
+            "platt_brier_22_23": 0.177,
+            "platt_bss_22_23": 0.1585,
+            "platt_ece_22_23": 0.0773,
+            "platt_pr_auc_22_23": 0.6326,
+            "platt_roc_auc_22_23": 0.7774,
+            "platt_unique_probs_22_23": 2135,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 1409,
+                "mean_pred": 0.1483,
+                "obs_rate": 0.1199
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 1570,
+                "mean_pred": 0.2861,
+                "obs_rate": 0.3611
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 291,
+                "mean_pred": 0.4534,
+                "obs_rate": 0.7629
+              },
+              {
+                "bin": "0.6-0.8",
+                "n": 18,
+                "mean_pred": 0.6421,
+                "obs_rate": 1.0
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.25,
+              "f1": 0.5844,
+              "precision": 0.5033,
+              "recall": 0.6967
+            },
+            "platt_coef": 0.5547,
+            "platt_intercept": -0.9458
+          },
+          "delta_stability_vs_A": 0.0165
+        },
+        "G_p3_plus_climate_combined_39f": {
+          "mean_pr_auc": 0.4906,
+          "std_pr_auc": 0.1354,
+          "stability_score": 0.4228,
+          "mean_roc_auc": 0.6977,
+          "mean_brier": 0.2167,
+          "mean_bss": -0.1176,
+          "oof_unique_probs": 6743,
+          "fit_cv_seconds": 0.6,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 39,
+              "pr_auc": 0.4075,
+              "roc_auc": 0.6153,
+              "brier": 0.2844,
+              "bss": -0.4992,
+              "unique_probs": 2740
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 39,
+              "pr_auc": 0.493,
+              "roc_auc": 0.6854,
+              "brier": 0.2103,
+              "bss": 0.0796,
+              "unique_probs": 2615
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 39,
+              "pr_auc": 0.3531,
+              "roc_auc": 0.6908,
+              "brier": 0.1886,
+              "bss": -0.1733,
+              "unique_probs": 2633
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 39,
+              "pr_auc": 0.7086,
+              "roc_auc": 0.7993,
+              "brier": 0.1835,
+              "bss": 0.1224,
+              "unique_probs": 2679
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1835,
+            "raw_ece_22_23": 0.1668,
+            "platt_brier_22_23": 0.1709,
+            "platt_bss_22_23": 0.1877,
+            "platt_ece_22_23": 0.0755,
+            "platt_pr_auc_22_23": 0.7086,
+            "platt_roc_auc_22_23": 0.7993,
+            "platt_unique_probs_22_23": 2172,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 1129,
+                "mean_pred": 0.1563,
+                "obs_rate": 0.1196
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 1740,
+                "mean_pred": 0.2931,
+                "obs_rate": 0.2736
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 401,
+                "mean_pred": 0.4504,
+                "obs_rate": 0.8653
+              },
+              {
+                "bin": "0.6-0.8",
+                "n": 18,
+                "mean_pred": 0.649,
+                "obs_rate": 1.0
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.34,
+              "f1": 0.6335,
+              "precision": 0.6966,
+              "recall": 0.5809
+            },
+            "platt_coef": 0.4877,
+            "platt_intercept": -0.9637
+          },
+          "delta_stability_vs_A": 0.0191
+        },
+        "H_p3_plus_all_p4_56f": {
+          "mean_pr_auc": 0.4912,
+          "std_pr_auc": 0.1594,
+          "stability_score": 0.4115,
+          "mean_roc_auc": 0.7079,
+          "mean_brier": 0.2172,
+          "mean_bss": -0.1164,
+          "oof_unique_probs": 7004,
+          "fit_cv_seconds": 0.81,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 56,
+              "pr_auc": 0.3259,
+              "roc_auc": 0.5946,
+              "brier": 0.2957,
+              "bss": -0.5591,
+              "unique_probs": 2775
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 56,
+              "pr_auc": 0.5227,
+              "roc_auc": 0.6889,
+              "brier": 0.2157,
+              "bss": 0.056,
+              "unique_probs": 2673
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 56,
+              "pr_auc": 0.3788,
+              "roc_auc": 0.7355,
+              "brier": 0.1763,
+              "bss": -0.0968,
+              "unique_probs": 2664
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 56,
+              "pr_auc": 0.7375,
+              "roc_auc": 0.8124,
+              "brier": 0.181,
+              "bss": 0.1342,
+              "unique_probs": 2755
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.181,
+            "raw_ece_22_23": 0.1682,
+            "platt_brier_22_23": 0.1672,
+            "platt_bss_22_23": 0.2049,
+            "platt_ece_22_23": 0.0832,
+            "platt_pr_auc_22_23": 0.7375,
+            "platt_roc_auc_22_23": 0.8124,
+            "platt_unique_probs_22_23": 2226,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 1085,
+                "mean_pred": 0.1556,
+                "obs_rate": 0.1115
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 1759,
+                "mean_pred": 0.2888,
+                "obs_rate": 0.2644
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 434,
+                "mean_pred": 0.4627,
+                "obs_rate": 0.8756
+              },
+              {
+                "bin": "0.6-0.8",
+                "n": 10,
+                "mean_pred": 0.6516,
+                "obs_rate": 1.0
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.35,
+              "f1": 0.6586,
+              "precision": 0.7468,
+              "recall": 0.5891
+            },
+            "platt_coef": 0.4451,
+            "platt_intercept": -0.9822
+          },
+          "delta_stability_vs_A": 0.0078
+        },
+        "I_p3_selected_top25_infold": {
+          "mean_pr_auc": 0.5017,
+          "std_pr_auc": 0.1387,
+          "stability_score": 0.4323,
+          "mean_roc_auc": 0.6977,
+          "mean_brier": 0.2191,
+          "mean_bss": -0.1243,
+          "oof_unique_probs": 6924,
+          "fit_cv_seconds": 1.15,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 25,
+              "pr_auc": 0.3596,
+              "roc_auc": 0.6035,
+              "brier": 0.2866,
+              "bss": -0.5108,
+              "unique_probs": 2741
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 25,
+              "pr_auc": 0.5226,
+              "roc_auc": 0.6651,
+              "brier": 0.2322,
+              "bss": -0.0164,
+              "unique_probs": 2699
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 25,
+              "pr_auc": 0.4058,
+              "roc_auc": 0.7203,
+              "brier": 0.1807,
+              "bss": -0.1242,
+              "unique_probs": 2669
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 25,
+              "pr_auc": 0.7188,
+              "roc_auc": 0.802,
+              "brier": 0.1768,
+              "bss": 0.1542,
+              "unique_probs": 2685
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1768,
+            "raw_ece_22_23": 0.1598,
+            "platt_brier_22_23": 0.1663,
+            "platt_bss_22_23": 0.2096,
+            "platt_ece_22_23": 0.074,
+            "platt_pr_auc_22_23": 0.7188,
+            "platt_roc_auc_22_23": 0.802,
+            "platt_unique_probs_22_23": 2147,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 1224,
+                "mean_pred": 0.1554,
+                "obs_rate": 0.1078
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 1629,
+                "mean_pred": 0.2738,
+                "obs_rate": 0.2842
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 400,
+                "mean_pred": 0.4766,
+                "obs_rate": 0.865
+              },
+              {
+                "bin": "0.6-0.8",
+                "n": 35,
+                "mean_pred": 0.6376,
+                "obs_rate": 1.0
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.3,
+              "f1": 0.6271,
+              "precision": 0.6551,
+              "recall": 0.6014
+            },
+            "platt_coef": 0.5031,
+            "platt_intercept": -1.0303
+          },
+          "consensus_selected_features": [
+            "doy_cos",
+            "rain_14d_sum",
+            "doy_sin",
+            "water_balance_14d",
+            "water_balance_30d",
+            "tmin_7d_mean",
+            "oni_lag1m",
+            "tmax_14d_max",
+            "om_rh_7d_mean",
+            "dmi_lag2m",
+            "month",
+            "wind_u_sin",
+            "tmax_7d_mean",
+            "wind_max_1d",
+            "dmi_lag1m",
+            "wind_gust_3d_max",
+            "vpd_7d_mean",
+            "mjo_rmm1_lag1d",
+            "oni_lag2m",
+            "rain_30d_sum",
+            "rh_7d_mean",
+            "mjo_rmm2_lag1d",
+            "diurnal_range_7d"
+          ],
+          "delta_stability_vs_A": 0.0286
+        }
+      }
+    }
+  },
+  "benchmarks": {
+    "excess_rain_7d": {
+      "selected_feature_set": "G_p3_plus_climate_combined_39f",
+      "feature_count": 39,
+      "feature_columns": [
+        "rain_1d",
+        "rain_3d_sum",
+        "rain_7d_sum",
+        "rain_14d_sum",
+        "rain_30d_sum",
+        "rain_7d_std",
+        "rain_14d_max",
+        "rain_30d_wet_days",
+        "rain_30d_heavy_days",
+        "current_consecutive_dry_days",
+        "days_since_rain_10mm",
+        "rain_7d_minus_30d_avg",
+        "tmax_1d",
+        "tmax_7d_mean",
+        "tmax_14d_max",
+        "tmin_7d_mean",
+        "diurnal_range_7d",
+        "rh_1d",
+        "rh_7d_mean",
+        "rh_14d_trend",
+        "solar_7d_mean",
+        "doy_sin",
+        "doy_cos",
+        "month",
+        "latitude",
+        "longitude",
+        "et0_7d_sum",
+        "water_balance_7d",
+        "water_balance_14d",
+        "water_balance_30d",
+        "oni_lag1m",
+        "oni_lag2m",
+        "dmi_lag1m",
+        "dmi_lag2m",
+        "mjo_rmm1_lag1d",
+        "mjo_rmm2_lag1d",
+        "mjo_amp_lag1d",
+        "mjo_phase_sin",
+        "mjo_phase_cos"
+      ],
+      "models": {
+        "dummy_prior": {
+          "mean_pr_auc": 0.0513,
+          "std_pr_auc": 0.0244,
+          "stability_score": 0.0391,
+          "mean_roc_auc": 0.5,
+          "mean_brier": 0.0493,
+          "mean_bss": 0.0,
+          "oof_unique_probs": 4,
+          "fit_cv_seconds": 0.22,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 39,
+              "pr_auc": 0.0322,
+              "roc_auc": 0.5,
+              "brier": 0.0314,
+              "bss": 0.0,
+              "unique_probs": 1
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 39,
+              "pr_auc": 0.0222,
+              "roc_auc": 0.5,
+              "brier": 0.0217,
+              "bss": 0.0,
+              "unique_probs": 1
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 39,
+              "pr_auc": 0.0733,
+              "roc_auc": 0.5,
+              "brier": 0.0705,
+              "bss": 0.0,
+              "unique_probs": 1
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 39,
+              "pr_auc": 0.0776,
+              "roc_auc": 0.5,
+              "brier": 0.0737,
+              "bss": 0.0,
+              "unique_probs": 1
+            }
+          ],
+          "platt_nested_2022_2023": null
+        },
+        "logistic_regression": {
+          "mean_pr_auc": 0.1965,
+          "std_pr_auc": 0.1229,
+          "stability_score": 0.135,
+          "mean_roc_auc": 0.7138,
+          "mean_brier": 0.1836,
+          "mean_bss": -3.2999,
+          "oof_unique_probs": 6198,
+          "fit_cv_seconds": 0.55,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 39,
+              "pr_auc": 0.0363,
+              "roc_auc": 0.5764,
+              "brier": 0.293,
+              "bss": -8.3352,
+              "unique_probs": 2533
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 39,
+              "pr_auc": 0.2679,
+              "roc_auc": 0.829,
+              "brier": 0.0539,
+              "bss": -1.4821,
+              "unique_probs": 1924
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 39,
+              "pr_auc": 0.1275,
+              "roc_auc": 0.6494,
+              "brier": 0.2117,
+              "bss": -2.0004,
+              "unique_probs": 2620
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 39,
+              "pr_auc": 0.3543,
+              "roc_auc": 0.8003,
+              "brier": 0.1757,
+              "bss": -1.382,
+              "unique_probs": 2536
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1757,
+            "raw_ece_22_23": 0.2574,
+            "platt_brier_22_23": 0.0692,
+            "platt_bss_22_23": 0.0489,
+            "platt_ece_22_23": 0.0342,
+            "platt_pr_auc_22_23": 0.3543,
+            "platt_roc_auc_22_23": 0.8003,
+            "platt_unique_probs_22_23": 826,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0433,
+                "obs_rate": 0.0776
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.08,
+              "f1": 0.3881,
+              "precision": 0.4645,
+              "recall": 0.3333
+            },
+            "platt_coef": 0.2398,
+            "platt_intercept": -2.8984
+          }
+        },
+        "logistic_regression_unweighted": {
+          "mean_pr_auc": 0.1914,
+          "std_pr_auc": 0.1448,
+          "stability_score": 0.119,
+          "mean_roc_auc": 0.7634,
+          "mean_brier": 0.0465,
+          "mean_bss": 0.0164,
+          "oof_unique_probs": 1641,
+          "fit_cv_seconds": 0.42,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 39,
+              "pr_auc": 0.0428,
+              "roc_auc": 0.6627,
+              "brier": 0.0373,
+              "bss": -0.19,
+              "unique_probs": 981
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 39,
+              "pr_auc": 0.1461,
+              "roc_auc": 0.8577,
+              "brier": 0.021,
+              "bss": 0.0307,
+              "unique_probs": 416
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 39,
+              "pr_auc": 0.1454,
+              "roc_auc": 0.6826,
+              "brier": 0.0683,
+              "bss": 0.0315,
+              "unique_probs": 856
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 39,
+              "pr_auc": 0.4314,
+              "roc_auc": 0.8507,
+              "brier": 0.0595,
+              "bss": 0.1933,
+              "unique_probs": 1034
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0595,
+            "raw_ece_22_23": 0.0364,
+            "platt_brier_22_23": 0.0639,
+            "platt_bss_22_23": 0.1222,
+            "platt_ece_22_23": 0.0228,
+            "platt_pr_auc_22_23": 0.4314,
+            "platt_roc_auc_22_23": 0.8507,
+            "platt_unique_probs_22_23": 1205,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3243,
+                "mean_pred": 0.0522,
+                "obs_rate": 0.0675
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 45,
+                "mean_pred": 0.2356,
+                "obs_rate": 0.8
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.12,
+              "f1": 0.4219,
+              "precision": 0.437,
+              "recall": 0.4078
+            },
+            "platt_coef": 0.439,
+            "platt_intercept": -1.1824
+          }
+        },
+        "random_forest_unweighted": {
+          "mean_pr_auc": 0.1985,
+          "std_pr_auc": 0.1786,
+          "stability_score": 0.1092,
+          "mean_roc_auc": 0.75,
+          "mean_brier": 0.0456,
+          "mean_bss": 0.0595,
+          "oof_unique_probs": 1426,
+          "fit_cv_seconds": 8.53,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 39,
+              "pr_auc": 0.077,
+              "roc_auc": 0.7298,
+              "brier": 0.0307,
+              "bss": 0.0233,
+              "unique_probs": 972
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 39,
+              "pr_auc": 0.0843,
+              "roc_auc": 0.7978,
+              "brier": 0.021,
+              "bss": 0.0316,
+              "unique_probs": 684
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 39,
+              "pr_auc": 0.1265,
+              "roc_auc": 0.5877,
+              "brier": 0.069,
+              "bss": 0.0226,
+              "unique_probs": 885
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 39,
+              "pr_auc": 0.5061,
+              "roc_auc": 0.8847,
+              "brier": 0.0619,
+              "bss": 0.1605,
+              "unique_probs": 1072
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0619,
+            "raw_ece_22_23": 0.0361,
+            "platt_brier_22_23": 0.0641,
+            "platt_bss_22_23": 0.119,
+            "platt_ece_22_23": 0.0232,
+            "platt_pr_auc_22_23": 0.5061,
+            "platt_roc_auc_22_23": 0.8847,
+            "platt_unique_probs_22_23": 1120,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3286,
+                "mean_pred": 0.0543,
+                "obs_rate": 0.0773
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 2,
+                "mean_pred": 0.2034,
+                "obs_rate": 0.5
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.11,
+              "f1": 0.5579,
+              "precision": 0.5404,
+              "recall": 0.5765
+            },
+            "platt_coef": 0.5998,
+            "platt_intercept": -0.8444
+          }
+        },
+        "lightgbm_unweighted": {
+          "mean_pr_auc": 0.1926,
+          "std_pr_auc": 0.1692,
+          "stability_score": 0.108,
+          "mean_roc_auc": 0.7508,
+          "mean_brier": 0.0469,
+          "mean_bss": 0.0315,
+          "oof_unique_probs": 1170,
+          "fit_cv_seconds": 2.87,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 39,
+              "pr_auc": 0.0527,
+              "roc_auc": 0.6711,
+              "brier": 0.0321,
+              "bss": -0.0216,
+              "unique_probs": 568
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 39,
+              "pr_auc": 0.0815,
+              "roc_auc": 0.822,
+              "brier": 0.0216,
+              "bss": 0.0032,
+              "unique_probs": 333
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 39,
+              "pr_auc": 0.1583,
+              "roc_auc": 0.6295,
+              "brier": 0.0684,
+              "bss": 0.031,
+              "unique_probs": 763
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 39,
+              "pr_auc": 0.478,
+              "roc_auc": 0.8805,
+              "brier": 0.0654,
+              "bss": 0.1133,
+              "unique_probs": 719
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0654,
+            "raw_ece_22_23": 0.0562,
+            "platt_brier_22_23": 0.0633,
+            "platt_bss_22_23": 0.1305,
+            "platt_ece_22_23": 0.0241,
+            "platt_pr_auc_22_23": 0.478,
+            "platt_roc_auc_22_23": 0.8805,
+            "platt_unique_probs_22_23": 1087,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3254,
+                "mean_pred": 0.0517,
+                "obs_rate": 0.071
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 34,
+                "mean_pred": 0.224,
+                "obs_rate": 0.7059
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.1,
+              "f1": 0.4912,
+              "precision": 0.4158,
+              "recall": 0.6
+            },
+            "platt_coef": 0.475,
+            "platt_intercept": -0.7804
+          }
+        },
+        "lightgbm_balanced": {
+          "mean_pr_auc": 0.1864,
+          "std_pr_auc": 0.1489,
+          "stability_score": 0.1119,
+          "mean_roc_auc": 0.7466,
+          "mean_brier": 0.0529,
+          "mean_bss": -0.1628,
+          "oof_unique_probs": 3262,
+          "fit_cv_seconds": 2.34,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 39,
+              "pr_auc": 0.0497,
+              "roc_auc": 0.6133,
+              "brier": 0.0471,
+              "bss": -0.5003,
+              "unique_probs": 1303
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 39,
+              "pr_auc": 0.0986,
+              "roc_auc": 0.8421,
+              "brier": 0.0269,
+              "bss": -0.2375,
+              "unique_probs": 1138
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 39,
+              "pr_auc": 0.1622,
+              "roc_auc": 0.647,
+              "brier": 0.0821,
+              "bss": -0.1633,
+              "unique_probs": 1779
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 39,
+              "pr_auc": 0.4349,
+              "roc_auc": 0.8841,
+              "brier": 0.0553,
+              "bss": 0.2497,
+              "unique_probs": 1595
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0553,
+            "raw_ece_22_23": 0.0275,
+            "platt_brier_22_23": 0.0647,
+            "platt_bss_22_23": 0.1108,
+            "platt_ece_22_23": 0.0291,
+            "platt_pr_auc_22_23": 0.4349,
+            "platt_roc_auc_22_23": 0.8841,
+            "platt_unique_probs_22_23": 1040,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3276,
+                "mean_pred": 0.0479,
+                "obs_rate": 0.0757
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 12,
+                "mean_pred": 0.2114,
+                "obs_rate": 0.5833
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.09,
+              "f1": 0.4992,
+              "precision": 0.4401,
+              "recall": 0.5765
+            },
+            "platt_coef": 0.3897,
+            "platt_intercept": -1.9412
+          }
+        }
+      },
+      "top_experimental_model": "logistic_regression",
+      "risk_bands_oof_quantile": {
+        "low_upper": 0.0486,
+        "moderate_upper": 0.1017
+      },
+      "artifact_path": "excess_rain_7d_p4_experimental.joblib"
+    },
+    "excess_rain_14d": {
+      "selected_feature_set": "H_p3_plus_all_p4_56f",
+      "feature_count": 56,
+      "feature_columns": [
+        "rain_1d",
+        "rain_3d_sum",
+        "rain_7d_sum",
+        "rain_14d_sum",
+        "rain_30d_sum",
+        "rain_7d_std",
+        "rain_14d_max",
+        "rain_30d_wet_days",
+        "rain_30d_heavy_days",
+        "current_consecutive_dry_days",
+        "days_since_rain_10mm",
+        "rain_7d_minus_30d_avg",
+        "tmax_1d",
+        "tmax_7d_mean",
+        "tmax_14d_max",
+        "tmin_7d_mean",
+        "diurnal_range_7d",
+        "rh_1d",
+        "rh_7d_mean",
+        "rh_14d_trend",
+        "solar_7d_mean",
+        "doy_sin",
+        "doy_cos",
+        "month",
+        "latitude",
+        "longitude",
+        "et0_7d_sum",
+        "water_balance_7d",
+        "water_balance_14d",
+        "water_balance_30d",
+        "pres_1d",
+        "pres_3d_drop",
+        "pres_7d_anom",
+        "dewpoint_1d",
+        "dewpoint_depression_1d",
+        "wind_max_1d",
+        "wind_gust_3d_max",
+        "wind_u_sin",
+        "wind_v_cos",
+        "vpd_max_1d",
+        "vpd_7d_mean",
+        "om_rh_7d_mean",
+        "sm_0_7cm_1d",
+        "sm_7_28cm_1d",
+        "sm_0_7cm_7d_mean",
+        "sm_0_7cm_3d_delta",
+        "sm_root_gradient",
+        "oni_lag1m",
+        "oni_lag2m",
+        "dmi_lag1m",
+        "dmi_lag2m",
+        "mjo_rmm1_lag1d",
+        "mjo_rmm2_lag1d",
+        "mjo_amp_lag1d",
+        "mjo_phase_sin",
+        "mjo_phase_cos"
+      ],
+      "models": {
+        "dummy_prior": {
+          "mean_pr_auc": 0.0676,
+          "std_pr_auc": 0.0292,
+          "stability_score": 0.053,
+          "mean_roc_auc": 0.5,
+          "mean_brier": 0.0644,
+          "mean_bss": 0.0,
+          "oof_unique_probs": 4,
+          "fit_cv_seconds": 0.33,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 56,
+              "pr_auc": 0.0502,
+              "roc_auc": 0.5,
+              "brier": 0.0486,
+              "bss": 0.0,
+              "unique_probs": 1
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 56,
+              "pr_auc": 0.0286,
+              "roc_auc": 0.5,
+              "brier": 0.0278,
+              "bss": 0.0,
+              "unique_probs": 1
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 56,
+              "pr_auc": 0.0952,
+              "roc_auc": 0.5,
+              "brier": 0.0907,
+              "bss": 0.0,
+              "unique_probs": 1
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 56,
+              "pr_auc": 0.0964,
+              "roc_auc": 0.5,
+              "brier": 0.0904,
+              "bss": 0.0,
+              "unique_probs": 1
+            }
+          ],
+          "platt_nested_2022_2023": null
+        },
+        "logistic_regression": {
+          "mean_pr_auc": 0.1362,
+          "std_pr_auc": 0.0798,
+          "stability_score": 0.0963,
+          "mean_roc_auc": 0.6686,
+          "mean_brier": 0.1579,
+          "mean_bss": -1.6305,
+          "oof_unique_probs": 5626,
+          "fit_cv_seconds": 0.83,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 56,
+              "pr_auc": 0.0675,
+              "roc_auc": 0.6668,
+              "brier": 0.2618,
+              "bss": -4.3873,
+              "unique_probs": 2415
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 56,
+              "pr_auc": 0.0544,
+              "roc_auc": 0.6251,
+              "brier": 0.0421,
+              "bss": -0.516,
+              "unique_probs": 1300
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 56,
+              "pr_auc": 0.1746,
+              "roc_auc": 0.6257,
+              "brier": 0.1843,
+              "bss": -1.0324,
+              "unique_probs": 2592
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 56,
+              "pr_auc": 0.2483,
+              "roc_auc": 0.7569,
+              "brier": 0.1434,
+              "bss": -0.5863,
+              "unique_probs": 2398
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1434,
+            "raw_ece_22_23": 0.1764,
+            "platt_brier_22_23": 0.0851,
+            "platt_bss_22_23": 0.0392,
+            "platt_ece_22_23": 0.0373,
+            "platt_pr_auc_22_23": 0.2483,
+            "platt_roc_auc_22_23": 0.7569,
+            "platt_unique_probs_22_23": 929,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.0591,
+                "obs_rate": 0.0964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.08,
+              "f1": 0.3027,
+              "precision": 0.2495,
+              "recall": 0.3849
+            },
+            "platt_coef": 0.204,
+            "platt_intercept": -2.4969
+          }
+        },
+        "logistic_regression_unweighted": {
+          "mean_pr_auc": 0.1727,
+          "std_pr_auc": 0.1321,
+          "stability_score": 0.1067,
+          "mean_roc_auc": 0.6966,
+          "mean_brier": 0.0633,
+          "mean_bss": -0.0183,
+          "oof_unique_probs": 1739,
+          "fit_cv_seconds": 0.55,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 56,
+              "pr_auc": 0.0615,
+              "roc_auc": 0.6291,
+              "brier": 0.0604,
+              "bss": -0.2437,
+              "unique_probs": 916
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 56,
+              "pr_auc": 0.0537,
+              "roc_auc": 0.6732,
+              "brier": 0.028,
+              "bss": -0.0084,
+              "unique_probs": 509
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 56,
+              "pr_auc": 0.1963,
+              "roc_auc": 0.6489,
+              "brier": 0.0873,
+              "bss": 0.0371,
+              "unique_probs": 898
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 56,
+              "pr_auc": 0.3794,
+              "roc_auc": 0.8354,
+              "brier": 0.0776,
+              "bss": 0.1419,
+              "unique_probs": 1021
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0776,
+            "raw_ece_22_23": 0.0527,
+            "platt_brier_22_23": 0.0805,
+            "platt_bss_22_23": 0.0912,
+            "platt_ece_22_23": 0.0259,
+            "platt_pr_auc_22_23": 0.3794,
+            "platt_roc_auc_22_23": 0.8354,
+            "platt_unique_probs_22_23": 1181,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3253,
+                "mean_pred": 0.0689,
+                "obs_rate": 0.0891
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 35,
+                "mean_pred": 0.219,
+                "obs_rate": 0.7714
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.1,
+              "f1": 0.3962,
+              "precision": 0.3186,
+              "recall": 0.5237
+            },
+            "platt_coef": 0.3078,
+            "platt_intercept": -1.3751
+          }
+        },
+        "random_forest_unweighted": {
+          "mean_pr_auc": 0.2161,
+          "std_pr_auc": 0.1917,
+          "stability_score": 0.1202,
+          "mean_roc_auc": 0.6904,
+          "mean_brier": 0.0599,
+          "mean_bss": 0.0546,
+          "oof_unique_probs": 1563,
+          "fit_cv_seconds": 9.22,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 56,
+              "pr_auc": 0.0916,
+              "roc_auc": 0.7003,
+              "brier": 0.047,
+              "bss": 0.0318,
+              "unique_probs": 1068
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 56,
+              "pr_auc": 0.0671,
+              "roc_auc": 0.5955,
+              "brier": 0.0275,
+              "bss": 0.0091,
+              "unique_probs": 863
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 56,
+              "pr_auc": 0.1632,
+              "roc_auc": 0.5477,
+              "brier": 0.0884,
+              "bss": 0.0256,
+              "unique_probs": 963
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 56,
+              "pr_auc": 0.5424,
+              "roc_auc": 0.9181,
+              "brier": 0.0767,
+              "bss": 0.1518,
+              "unique_probs": 1179
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0767,
+            "raw_ece_22_23": 0.0471,
+            "platt_brier_22_23": 0.0821,
+            "platt_bss_22_23": 0.0738,
+            "platt_ece_22_23": 0.0304,
+            "platt_pr_auc_22_23": 0.5424,
+            "platt_roc_auc_22_23": 0.9181,
+            "platt_unique_probs_22_23": 908,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3288,
+                "mean_pred": 0.066,
+                "obs_rate": 0.0964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.09,
+              "f1": 0.5443,
+              "precision": 0.4589,
+              "recall": 0.6688
+            },
+            "platt_coef": 0.3691,
+            "platt_intercept": -1.4613
+          }
+        },
+        "lightgbm_unweighted": {
+          "mean_pr_auc": 0.2238,
+          "std_pr_auc": 0.1885,
+          "stability_score": 0.1296,
+          "mean_roc_auc": 0.7298,
+          "mean_brier": 0.0622,
+          "mean_bss": 0.0225,
+          "oof_unique_probs": 1062,
+          "fit_cv_seconds": 3.53,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 56,
+              "pr_auc": 0.0888,
+              "roc_auc": 0.7037,
+              "brier": 0.0494,
+              "bss": -0.0158,
+              "unique_probs": 505
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 56,
+              "pr_auc": 0.0907,
+              "roc_auc": 0.6975,
+              "brier": 0.0277,
+              "bss": 0.0017,
+              "unique_probs": 356
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 56,
+              "pr_auc": 0.1706,
+              "roc_auc": 0.6053,
+              "brier": 0.0905,
+              "bss": 0.0021,
+              "unique_probs": 647
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 56,
+              "pr_auc": 0.5452,
+              "roc_auc": 0.9129,
+              "brier": 0.0812,
+              "bss": 0.1021,
+              "unique_probs": 683
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0812,
+            "raw_ece_22_23": 0.0757,
+            "platt_brier_22_23": 0.0745,
+            "platt_bss_22_23": 0.1588,
+            "platt_ece_22_23": 0.0243,
+            "platt_pr_auc_22_23": 0.5452,
+            "platt_roc_auc_22_23": 0.9129,
+            "platt_unique_probs_22_23": 1254,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3197,
+                "mean_pred": 0.067,
+                "obs_rate": 0.0779
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 91,
+                "mean_pred": 0.2519,
+                "obs_rate": 0.7473
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.12,
+              "f1": 0.5408,
+              "precision": 0.4749,
+              "recall": 0.6278
+            },
+            "platt_coef": 0.4248,
+            "platt_intercept": -0.6072
+          }
+        },
+        "lightgbm_balanced": {
+          "mean_pr_auc": 0.2362,
+          "std_pr_auc": 0.2276,
+          "stability_score": 0.1224,
+          "mean_roc_auc": 0.7427,
+          "mean_brier": 0.0598,
+          "mean_bss": 0.0267,
+          "oof_unique_probs": 2762,
+          "fit_cv_seconds": 3.29,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 56,
+              "pr_auc": 0.0689,
+              "roc_auc": 0.6411,
+              "brier": 0.0584,
+              "bss": -0.2023,
+              "unique_probs": 1224
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 56,
+              "pr_auc": 0.1061,
+              "roc_auc": 0.7872,
+              "brier": 0.0278,
+              "bss": -0.0017,
+              "unique_probs": 912
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 56,
+              "pr_auc": 0.1419,
+              "roc_auc": 0.6149,
+              "brier": 0.0954,
+              "bss": -0.0515,
+              "unique_probs": 1634
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 56,
+              "pr_auc": 0.6279,
+              "roc_auc": 0.9276,
+              "brier": 0.0577,
+              "bss": 0.3623,
+              "unique_probs": 1434
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.0577,
+            "raw_ece_22_23": 0.0235,
+            "platt_brier_22_23": 0.0763,
+            "platt_bss_22_23": 0.1384,
+            "platt_ece_22_23": 0.0329,
+            "platt_pr_auc_22_23": 0.6279,
+            "platt_roc_auc_22_23": 0.9276,
+            "platt_unique_probs_22_23": 1193,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 3253,
+                "mean_pred": 0.0618,
+                "obs_rate": 0.0891
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 35,
+                "mean_pred": 0.2248,
+                "obs_rate": 0.7714
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.11,
+              "f1": 0.5897,
+              "precision": 0.5377,
+              "recall": 0.653
+            },
+            "platt_coef": 0.3662,
+            "platt_intercept": -1.5719
+          }
+        }
+      },
+      "top_experimental_model": "lightgbm_unweighted",
+      "risk_bands_oof_quantile": {
+        "low_upper": 0.0528,
+        "moderate_upper": 0.1522
+      },
+      "artifact_path": "excess_rain_14d_p4_experimental.joblib"
+    },
+    "dry_spell_14d": {
+      "selected_feature_set": "I_p3_selected_top25_infold",
+      "feature_count": 23,
+      "feature_columns": [
+        "doy_cos",
+        "rain_14d_sum",
+        "doy_sin",
+        "water_balance_14d",
+        "water_balance_30d",
+        "tmin_7d_mean",
+        "oni_lag1m",
+        "tmax_14d_max",
+        "om_rh_7d_mean",
+        "dmi_lag2m",
+        "month",
+        "wind_u_sin",
+        "tmax_7d_mean",
+        "wind_max_1d",
+        "dmi_lag1m",
+        "wind_gust_3d_max",
+        "vpd_7d_mean",
+        "mjo_rmm1_lag1d",
+        "oni_lag2m",
+        "rain_30d_sum",
+        "rh_7d_mean",
+        "mjo_rmm2_lag1d",
+        "diurnal_range_7d"
+      ],
+      "models": {
+        "dummy_prior": {
+          "mean_pr_auc": 0.2666,
+          "std_pr_auc": 0.0612,
+          "stability_score": 0.236,
+          "mean_roc_auc": 0.5,
+          "mean_brier": 0.197,
+          "mean_bss": 0.0,
+          "oof_unique_probs": 4,
+          "fit_cv_seconds": 0.21,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 23,
+              "pr_auc": 0.2491,
+              "roc_auc": 0.5,
+              "brier": 0.1897,
+              "bss": 0.0,
+              "unique_probs": 1
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 23,
+              "pr_auc": 0.3431,
+              "roc_auc": 0.5,
+              "brier": 0.2285,
+              "bss": 0.0,
+              "unique_probs": 1
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 23,
+              "pr_auc": 0.1776,
+              "roc_auc": 0.5,
+              "brier": 0.1607,
+              "bss": 0.0,
+              "unique_probs": 1
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 23,
+              "pr_auc": 0.2968,
+              "roc_auc": 0.5,
+              "brier": 0.2091,
+              "bss": 0.0,
+              "unique_probs": 1
+            }
+          ],
+          "platt_nested_2022_2023": null
+        },
+        "logistic_regression": {
+          "mean_pr_auc": 0.5159,
+          "std_pr_auc": 0.1281,
+          "stability_score": 0.4518,
+          "mean_roc_auc": 0.7051,
+          "mean_brier": 0.2142,
+          "mean_bss": -0.0965,
+          "oof_unique_probs": 6817,
+          "fit_cv_seconds": 0.45,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 23,
+              "pr_auc": 0.3886,
+              "roc_auc": 0.6317,
+              "brier": 0.2688,
+              "bss": -0.4174,
+              "unique_probs": 2737
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 23,
+              "pr_auc": 0.5478,
+              "roc_auc": 0.6728,
+              "brier": 0.2352,
+              "bss": -0.0296,
+              "unique_probs": 2661
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 23,
+              "pr_auc": 0.4155,
+              "roc_auc": 0.7241,
+              "brier": 0.175,
+              "bss": -0.0891,
+              "unique_probs": 2653
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 23,
+              "pr_auc": 0.7117,
+              "roc_auc": 0.792,
+              "brier": 0.1777,
+              "bss": 0.15,
+              "unique_probs": 2695
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1777,
+            "raw_ece_22_23": 0.159,
+            "platt_brier_22_23": 0.1636,
+            "platt_bss_22_23": 0.2221,
+            "platt_ece_22_23": 0.0546,
+            "platt_pr_auc_22_23": 0.7117,
+            "platt_roc_auc_22_23": 0.792,
+            "platt_unique_probs_22_23": 2243,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 1425,
+                "mean_pred": 0.1422,
+                "obs_rate": 0.1305
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 1373,
+                "mean_pred": 0.2758,
+                "obs_rate": 0.2782
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 418,
+                "mean_pred": 0.4807,
+                "obs_rate": 0.8038
+              },
+              {
+                "bin": "0.6-0.8",
+                "n": 72,
+                "mean_pred": 0.6582,
+                "obs_rate": 1.0
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.34,
+              "f1": 0.6181,
+              "precision": 0.74,
+              "recall": 0.5307
+            },
+            "platt_coef": 0.6284,
+            "platt_intercept": -1.0441
+          }
+        },
+        "logistic_regression_unweighted": {
+          "mean_pr_auc": 0.5107,
+          "std_pr_auc": 0.134,
+          "stability_score": 0.4437,
+          "mean_roc_auc": 0.7026,
+          "mean_brier": 0.1757,
+          "mean_bss": 0.1061,
+          "oof_unique_probs": 5833,
+          "fit_cv_seconds": 0.4,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 23,
+              "pr_auc": 0.3786,
+              "roc_auc": 0.619,
+              "brier": 0.2088,
+              "bss": -0.101,
+              "unique_probs": 2635
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 23,
+              "pr_auc": 0.5471,
+              "roc_auc": 0.6738,
+              "brier": 0.2069,
+              "bss": 0.0942,
+              "unique_probs": 2558
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 23,
+              "pr_auc": 0.4028,
+              "roc_auc": 0.7227,
+              "brier": 0.1364,
+              "bss": 0.1514,
+              "unique_probs": 2333
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 23,
+              "pr_auc": 0.7141,
+              "roc_auc": 0.7951,
+              "brier": 0.1506,
+              "bss": 0.2799,
+              "unique_probs": 2456
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1506,
+            "raw_ece_22_23": 0.048,
+            "platt_brier_22_23": 0.1659,
+            "platt_bss_22_23": 0.2111,
+            "platt_ece_22_23": 0.0671,
+            "platt_pr_auc_22_23": 0.7141,
+            "platt_roc_auc_22_23": 0.7951,
+            "platt_unique_probs_22_23": 2184,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 1500,
+                "mean_pred": 0.1444,
+                "obs_rate": 0.13
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 1373,
+                "mean_pred": 0.2726,
+                "obs_rate": 0.3044
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 353,
+                "mean_pred": 0.474,
+                "obs_rate": 0.8527
+              },
+              {
+                "bin": "0.6-0.8",
+                "n": 62,
+                "mean_pred": 0.6523,
+                "obs_rate": 1.0
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.32,
+              "f1": 0.6219,
+              "precision": 0.7408,
+              "recall": 0.5359
+            },
+            "platt_coef": 0.6086,
+            "platt_intercept": -0.5103
+          }
+        },
+        "random_forest_unweighted": {
+          "mean_pr_auc": 0.3992,
+          "std_pr_auc": 0.1559,
+          "stability_score": 0.3213,
+          "mean_roc_auc": 0.6118,
+          "mean_brier": 0.1973,
+          "mean_bss": -0.0019,
+          "oof_unique_probs": 5347,
+          "fit_cv_seconds": 6.71,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 23,
+              "pr_auc": 0.2654,
+              "roc_auc": 0.5264,
+              "brier": 0.224,
+              "bss": -0.1811,
+              "unique_probs": 2480
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 23,
+              "pr_auc": 0.433,
+              "roc_auc": 0.4991,
+              "brier": 0.2456,
+              "bss": -0.0751,
+              "unique_probs": 2372
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 23,
+              "pr_auc": 0.258,
+              "roc_auc": 0.6398,
+              "brier": 0.1553,
+              "bss": 0.0337,
+              "unique_probs": 2160
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 23,
+              "pr_auc": 0.6405,
+              "roc_auc": 0.7819,
+              "brier": 0.1641,
+              "bss": 0.215,
+              "unique_probs": 2286
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1641,
+            "raw_ece_22_23": 0.0618,
+            "platt_brier_22_23": 0.1903,
+            "platt_bss_22_23": 0.0952,
+            "platt_ece_22_23": 0.105,
+            "platt_pr_auc_22_23": 0.6405,
+            "platt_roc_auc_22_23": 0.7819,
+            "platt_unique_probs_22_23": 1505,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 790,
+                "mean_pred": 0.1784,
+                "obs_rate": 0.0823
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 2378,
+                "mean_pred": 0.2483,
+                "obs_rate": 0.3326
+              },
+              {
+                "bin": "0.4-0.6",
+                "n": 120,
+                "mean_pred": 0.4277,
+                "obs_rate": 1.0
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.23,
+              "f1": 0.6075,
+              "precision": 0.4885,
+              "recall": 0.8033
+            },
+            "platt_coef": 0.3301,
+            "platt_intercept": -0.8121
+          }
+        },
+        "lightgbm_unweighted": {
+          "mean_pr_auc": 0.3824,
+          "std_pr_auc": 0.1669,
+          "stability_score": 0.2989,
+          "mean_roc_auc": 0.6239,
+          "mean_brier": 0.2143,
+          "mean_bss": -0.09,
+          "oof_unique_probs": 6071,
+          "fit_cv_seconds": 2.04,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 23,
+              "pr_auc": 0.2543,
+              "roc_auc": 0.5344,
+              "brier": 0.2506,
+              "bss": -0.321,
+              "unique_probs": 2687
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 23,
+              "pr_auc": 0.3815,
+              "roc_auc": 0.5475,
+              "brier": 0.2673,
+              "bss": -0.17,
+              "unique_probs": 2614
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 23,
+              "pr_auc": 0.2387,
+              "roc_auc": 0.6336,
+              "brier": 0.1712,
+              "bss": -0.0651,
+              "unique_probs": 2403
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 23,
+              "pr_auc": 0.6551,
+              "roc_auc": 0.7799,
+              "brier": 0.168,
+              "bss": 0.1963,
+              "unique_probs": 2211
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.168,
+            "raw_ece_22_23": 0.1028,
+            "platt_brier_22_23": 0.1946,
+            "platt_bss_22_23": 0.0751,
+            "platt_ece_22_23": 0.1212,
+            "platt_pr_auc_22_23": 0.6551,
+            "platt_roc_auc_22_23": 0.7799,
+            "platt_unique_probs_22_23": 1413,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 967,
+                "mean_pred": 0.1766,
+                "obs_rate": 0.0889
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 2321,
+                "mean_pred": 0.2482,
+                "obs_rate": 0.3835
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.24,
+              "f1": 0.5833,
+              "precision": 0.5356,
+              "recall": 0.6404
+            },
+            "platt_coef": 0.1978,
+            "platt_intercept": -0.8863
+          }
+        },
+        "lightgbm_balanced": {
+          "mean_pr_auc": 0.3784,
+          "std_pr_auc": 0.1548,
+          "stability_score": 0.301,
+          "mean_roc_auc": 0.618,
+          "mean_brier": 0.2462,
+          "mean_bss": -0.2618,
+          "oof_unique_probs": 6908,
+          "fit_cv_seconds": 1.76,
+          "folds": [
+            {
+              "fold": "fold1_val_2016_2017",
+              "n_features": 23,
+              "pr_auc": 0.2502,
+              "roc_auc": 0.5315,
+              "brier": 0.313,
+              "bss": -0.6501,
+              "unique_probs": 2694
+            },
+            {
+              "fold": "fold2_val_2018_2019",
+              "n_features": 23,
+              "pr_auc": 0.3925,
+              "roc_auc": 0.5388,
+              "brier": 0.2936,
+              "bss": -0.2852,
+              "unique_probs": 2765
+            },
+            {
+              "fold": "fold3_val_2020_2021",
+              "n_features": 23,
+              "pr_auc": 0.2447,
+              "roc_auc": 0.6485,
+              "brier": 0.2108,
+              "bss": -0.3118,
+              "unique_probs": 2628
+            },
+            {
+              "fold": "fold4_val_2022_2023",
+              "n_features": 23,
+              "pr_auc": 0.626,
+              "roc_auc": 0.7531,
+              "brier": 0.1672,
+              "bss": 0.2,
+              "unique_probs": 2530
+            }
+          ],
+          "platt_nested_2022_2023": {
+            "raw_brier_22_23": 0.1672,
+            "raw_ece_22_23": 0.0545,
+            "platt_brier_22_23": 0.1959,
+            "platt_bss_22_23": 0.0685,
+            "platt_ece_22_23": 0.1185,
+            "platt_pr_auc_22_23": 0.626,
+            "platt_roc_auc_22_23": 0.7531,
+            "platt_unique_probs_22_23": 1467,
+            "reliability_bins_22_23": [
+              {
+                "bin": "0.0-0.2",
+                "n": 1131,
+                "mean_pred": 0.1708,
+                "obs_rate": 0.107
+              },
+              {
+                "bin": "0.2-0.4",
+                "n": 2157,
+                "mean_pred": 0.2492,
+                "obs_rate": 0.3964
+              }
+            ],
+            "f1_opt_22_23": {
+              "threshold": 0.21,
+              "f1": 0.5471,
+              "precision": 0.414,
+              "recall": 0.8064
+            },
+            "platt_coef": 0.2112,
+            "platt_intercept": -1.0326
+          }
+        }
+      },
+      "top_experimental_model": "logistic_regression",
+      "risk_bands_oof_quantile": {
+        "low_upper": 0.2755,
+        "moderate_upper": 0.4955
+      },
+      "artifact_path": "dry_spell_14d_p4_experimental.joblib"
+    }
+  },
+  "feature_importance_all_p4": {
+    "excess_rain_7d": [
+      {
+        "feature": "doy_cos",
+        "importance": 0.06314
+      },
+      {
+        "feature": "doy_sin",
+        "importance": 0.05461
+      },
+      {
+        "feature": "mjo_rmm1_lag1d",
+        "importance": 0.05422
+      },
+      {
+        "feature": "dmi_lag1m",
+        "importance": 0.05002
+      },
+      {
+        "feature": "rain_1d",
+        "importance": 0.04778
+      },
+      {
+        "feature": "rain_3d_sum",
+        "importance": 0.03889
+      },
+      {
+        "feature": "dmi_lag2m",
+        "importance": 0.03592
+      },
+      {
+        "feature": "oni_lag1m",
+        "importance": 0.03405
+      },
+      {
+        "feature": "rain_30d_wet_days",
+        "importance": 0.03153
+      },
+      {
+        "feature": "oni_lag2m",
+        "importance": 0.0314
+      },
+      {
+        "feature": "rain_7d_sum",
+        "importance": 0.02885
+      },
+      {
+        "feature": "water_balance_7d",
+        "importance": 0.02647
+      },
+      {
+        "feature": "solar_7d_mean",
+        "importance": 0.02607
+      },
+      {
+        "feature": "days_since_rain_10mm",
+        "importance": 0.02581
+      },
+      {
+        "feature": "mjo_phase_cos",
+        "importance": 0.02262
+      },
+      {
+        "feature": "rain_7d_minus_30d_avg",
+        "importance": 0.02247
+      },
+      {
+        "feature": "mjo_phase_sin",
+        "importance": 0.02228
+      },
+      {
+        "feature": "tmax_14d_max",
+        "importance": 0.0205
+      },
+      {
+        "feature": "water_balance_30d",
+        "importance": 0.01637
+      },
+      {
+        "feature": "mjo_rmm2_lag1d",
+        "importance": 0.01618
+      },
+      {
+        "feature": "vpd_7d_mean",
+        "importance": 0.01519
+      },
+      {
+        "feature": "rain_30d_sum",
+        "importance": 0.01513
+      },
+      {
+        "feature": "wind_gust_3d_max",
+        "importance": 0.01477
+      },
+      {
+        "feature": "dewpoint_1d",
+        "importance": 0.01468
+      },
+      {
+        "feature": "tmin_7d_mean",
+        "importance": 0.01358
+      }
+    ],
+    "excess_rain_14d": [
+      {
+        "feature": "doy_cos",
+        "importance": 0.08039
+      },
+      {
+        "feature": "doy_sin",
+        "importance": 0.06278
+      },
+      {
+        "feature": "dmi_lag1m",
+        "importance": 0.05737
+      },
+      {
+        "feature": "dmi_lag2m",
+        "importance": 0.05105
+      },
+      {
+        "feature": "oni_lag2m",
+        "importance": 0.04915
+      },
+      {
+        "feature": "oni_lag1m",
+        "importance": 0.04691
+      },
+      {
+        "feature": "mjo_phase_sin",
+        "importance": 0.04206
+      },
+      {
+        "feature": "mjo_rmm1_lag1d",
+        "importance": 0.03743
+      },
+      {
+        "feature": "rain_30d_wet_days",
+        "importance": 0.03506
+      },
+      {
+        "feature": "tmax_14d_max",
+        "importance": 0.03289
+      },
+      {
+        "feature": "rain_1d",
+        "importance": 0.02351
+      },
+      {
+        "feature": "mjo_rmm2_lag1d",
+        "importance": 0.02288
+      },
+      {
+        "feature": "month",
+        "importance": 0.02124
+      },
+      {
+        "feature": "wind_gust_3d_max",
+        "importance": 0.02037
+      },
+      {
+        "feature": "tmin_7d_mean",
+        "importance": 0.01919
+      },
+      {
+        "feature": "rh_7d_mean",
+        "importance": 0.01828
+      },
+      {
+        "feature": "water_balance_14d",
+        "importance": 0.01809
+      },
+      {
+        "feature": "water_balance_30d",
+        "importance": 0.01804
+      },
+      {
+        "feature": "vpd_7d_mean",
+        "importance": 0.01732
+      },
+      {
+        "feature": "rain_30d_sum",
+        "importance": 0.01707
+      },
+      {
+        "feature": "pres_1d",
+        "importance": 0.0168
+      },
+      {
+        "feature": "rain_3d_sum",
+        "importance": 0.01614
+      },
+      {
+        "feature": "latitude",
+        "importance": 0.01474
+      },
+      {
+        "feature": "dewpoint_1d",
+        "importance": 0.0147
+      },
+      {
+        "feature": "rain_7d_sum",
+        "importance": 0.01357
+      }
+    ],
+    "dry_spell_14d": [
+      {
+        "feature": "doy_cos",
+        "signed_coef": 1.52239,
+        "importance": 1.52239
+      },
+      {
+        "feature": "oni_lag1m",
+        "signed_coef": 1.46142,
+        "importance": 1.46142
+      },
+      {
+        "feature": "water_balance_14d",
+        "signed_coef": 1.26233,
+        "importance": 1.26233
+      },
+      {
+        "feature": "rain_14d_sum",
+        "signed_coef": -1.14301,
+        "importance": 1.14301
+      },
+      {
+        "feature": "oni_lag2m",
+        "signed_coef": -0.9179,
+        "importance": 0.9179
+      },
+      {
+        "feature": "water_balance_30d",
+        "signed_coef": 0.88883,
+        "importance": 0.88883
+      },
+      {
+        "feature": "vpd_7d_mean",
+        "signed_coef": 0.73411,
+        "importance": 0.73411
+      },
+      {
+        "feature": "month",
+        "signed_coef": -0.61863,
+        "importance": 0.61863
+      },
+      {
+        "feature": "om_rh_7d_mean",
+        "signed_coef": 0.60691,
+        "importance": 0.60691
+      },
+      {
+        "feature": "rh_7d_mean",
+        "signed_coef": 0.60334,
+        "importance": 0.60334
+      },
+      {
+        "feature": "doy_sin",
+        "signed_coef": 0.55468,
+        "importance": 0.55468
+      },
+      {
+        "feature": "diurnal_range_7d",
+        "signed_coef": 0.53275,
+        "importance": 0.53275
+      },
+      {
+        "feature": "dmi_lag1m",
+        "signed_coef": -0.50858,
+        "importance": 0.50858
+      },
+      {
+        "feature": "tmax_7d_mean",
+        "signed_coef": 0.48818,
+        "importance": 0.48818
+      },
+      {
+        "feature": "rain_30d_sum",
+        "signed_coef": -0.38943,
+        "importance": 0.38943
+      },
+      {
+        "feature": "wind_gust_3d_max",
+        "signed_coef": 0.36091,
+        "importance": 0.36091
+      },
+      {
+        "feature": "dmi_lag2m",
+        "signed_coef": 0.29568,
+        "importance": 0.29568
+      },
+      {
+        "feature": "tmin_7d_mean",
+        "signed_coef": 0.294,
+        "importance": 0.294
+      },
+      {
+        "feature": "wind_max_1d",
+        "signed_coef": 0.28805,
+        "importance": 0.28805
+      },
+      {
+        "feature": "sm_0_7cm_1d",
+        "signed_coef": 0.28033,
+        "importance": 0.28033
+      },
+      {
+        "feature": "mjo_rmm1_lag1d",
+        "signed_coef": 0.27384,
+        "importance": 0.27384
+      },
+      {
+        "feature": "wind_u_sin",
+        "signed_coef": 0.26225,
+        "importance": 0.26225
+      },
+      {
+        "feature": "mjo_rmm2_lag1d",
+        "signed_coef": 0.26132,
+        "importance": 0.26132
+      },
+      {
+        "feature": "sm_7_28cm_1d",
+        "signed_coef": 0.257,
+        "importance": 0.257
+      },
+      {
+        "feature": "sm_0_7cm_7d_mean",
+        "signed_coef": -0.21604,
+        "importance": 0.21604
+      }
+    ]
+  },
+  "agricultural_intelligence": {
+    "ADILABAD": {
+      "Rice": {
+        "district": "ADILABAD",
+        "crop": "Rice",
+        "lowest_historical_hazard_window": "06-15",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.358,
+            "peak_stage_hazard": 0.456
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.326,
+            "peak_stage_hazard": 0.491
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.334,
+            "peak_stage_hazard": 0.635
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.517,
+            "peak_stage_hazard": 0.866
+          }
+        ]
+      },
+      "Cotton": {
+        "district": "ADILABAD",
+        "crop": "Cotton",
+        "lowest_historical_hazard_window": "06-15",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.469,
+            "peak_stage_hazard": 0.679
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.425,
+            "peak_stage_hazard": 0.684
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.572,
+            "peak_stage_hazard": 0.842
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.636,
+            "peak_stage_hazard": 0.945
+          }
+        ]
+      },
+      "Maize": {
+        "district": "ADILABAD",
+        "crop": "Maize",
+        "lowest_historical_hazard_window": "07-01",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.444,
+            "peak_stage_hazard": 0.613
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.422,
+            "peak_stage_hazard": 0.697
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.418,
+            "peak_stage_hazard": 0.627
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.418,
+            "peak_stage_hazard": 0.711
+          }
+        ]
+      },
+      "Groundnut": {
+        "district": "ADILABAD",
+        "crop": "Groundnut",
+        "lowest_historical_hazard_window": "06-15",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.523,
+            "peak_stage_hazard": 0.681
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.368,
+            "peak_stage_hazard": 0.709
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.382,
+            "peak_stage_hazard": 0.561
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.404,
+            "peak_stage_hazard": 0.565
+          }
+        ]
+      },
+      "Red gram": {
+        "district": "ADILABAD",
+        "crop": "Red gram",
+        "lowest_historical_hazard_window": "06-01",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.362,
+            "peak_stage_hazard": 0.635
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.561,
+            "peak_stage_hazard": 0.866
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.699,
+            "peak_stage_hazard": 0.944
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.598,
+            "peak_stage_hazard": 1.0
+          }
+        ]
+      }
+    },
+    "HYDERABAD": {
+      "Rice": {
+        "district": "HYDERABAD",
+        "crop": "Rice",
+        "lowest_historical_hazard_window": "06-01",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.255,
+            "peak_stage_hazard": 0.479
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.264,
+            "peak_stage_hazard": 0.407
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.295,
+            "peak_stage_hazard": 0.636
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.425,
+            "peak_stage_hazard": 0.854
+          }
+        ]
+      },
+      "Cotton": {
+        "district": "HYDERABAD",
+        "crop": "Cotton",
+        "lowest_historical_hazard_window": "06-01",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.31,
+            "peak_stage_hazard": 0.379
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.328,
+            "peak_stage_hazard": 0.668
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.457,
+            "peak_stage_hazard": 0.836
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.562,
+            "peak_stage_hazard": 0.936
+          }
+        ]
+      },
+      "Maize": {
+        "district": "HYDERABAD",
+        "crop": "Maize",
+        "lowest_historical_hazard_window": "06-15",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.312,
+            "peak_stage_hazard": 0.446
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.275,
+            "peak_stage_hazard": 0.425
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.331,
+            "peak_stage_hazard": 0.407
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.332,
+            "peak_stage_hazard": 0.546
+          }
+        ]
+      },
+      "Groundnut": {
+        "district": "HYDERABAD",
+        "crop": "Groundnut",
+        "lowest_historical_hazard_window": "07-01",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.383,
+            "peak_stage_hazard": 0.464
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.324,
+            "peak_stage_hazard": 0.418
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.254,
+            "peak_stage_hazard": 0.371
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.315,
+            "peak_stage_hazard": 0.432
+          }
+        ]
+      },
+      "Red gram": {
+        "district": "HYDERABAD",
+        "crop": "Red gram",
+        "lowest_historical_hazard_window": "06-01",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.331,
+            "peak_stage_hazard": 0.643
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.371,
+            "peak_stage_hazard": 0.854
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.537,
+            "peak_stage_hazard": 0.936
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.556,
+            "peak_stage_hazard": 1.0
+          }
+        ]
+      }
+    },
+    "WARANGAL": {
+      "Rice": {
+        "district": "WARANGAL",
+        "crop": "Rice",
+        "lowest_historical_hazard_window": "06-15",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.254,
+            "peak_stage_hazard": 0.364
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.249,
+            "peak_stage_hazard": 0.293
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.267,
+            "peak_stage_hazard": 0.568
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.443,
+            "peak_stage_hazard": 0.921
+          }
+        ]
+      },
+      "Cotton": {
+        "district": "WARANGAL",
+        "crop": "Cotton",
+        "lowest_historical_hazard_window": "06-15",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.345,
+            "peak_stage_hazard": 0.407
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.305,
+            "peak_stage_hazard": 0.564
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.407,
+            "peak_stage_hazard": 0.714
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.563,
+            "peak_stage_hazard": 0.911
+          }
+        ]
+      },
+      "Maize": {
+        "district": "WARANGAL",
+        "crop": "Maize",
+        "lowest_historical_hazard_window": "06-15",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.292,
+            "peak_stage_hazard": 0.364
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.288,
+            "peak_stage_hazard": 0.343
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.296,
+            "peak_stage_hazard": 0.375
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.352,
+            "peak_stage_hazard": 0.543
+          }
+        ]
+      },
+      "Groundnut": {
+        "district": "WARANGAL",
+        "crop": "Groundnut",
+        "lowest_historical_hazard_window": "07-01",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.318,
+            "peak_stage_hazard": 0.425
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.312,
+            "peak_stage_hazard": 0.493
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.253,
+            "peak_stage_hazard": 0.339
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.31,
+            "peak_stage_hazard": 0.375
+          }
+        ]
+      },
+      "Red gram": {
+        "district": "WARANGAL",
+        "crop": "Red gram",
+        "lowest_historical_hazard_window": "06-01",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.32,
+            "peak_stage_hazard": 0.568
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.482,
+            "peak_stage_hazard": 0.929
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.534,
+            "peak_stage_hazard": 0.911
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.525,
+            "peak_stage_hazard": 1.0
+          }
+        ]
+      }
+    },
+    "NALGONDA": {
+      "Rice": {
+        "district": "NALGONDA",
+        "crop": "Rice",
+        "lowest_historical_hazard_window": "06-15",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.434,
+            "peak_stage_hazard": 0.579
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.384,
+            "peak_stage_hazard": 0.507
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.419,
+            "peak_stage_hazard": 0.611
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.45,
+            "peak_stage_hazard": 0.889
+          }
+        ]
+      },
+      "Cotton": {
+        "district": "NALGONDA",
+        "crop": "Cotton",
+        "lowest_historical_hazard_window": "06-01",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.397,
+            "peak_stage_hazard": 0.479
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.473,
+            "peak_stage_hazard": 0.639
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.456,
+            "peak_stage_hazard": 0.836
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.552,
+            "peak_stage_hazard": 0.843
+          }
+        ]
+      },
+      "Maize": {
+        "district": "NALGONDA",
+        "crop": "Maize",
+        "lowest_historical_hazard_window": "07-15",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.423,
+            "peak_stage_hazard": 0.607
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.41,
+            "peak_stage_hazard": 0.529
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.377,
+            "peak_stage_hazard": 0.543
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.341,
+            "peak_stage_hazard": 0.604
+          }
+        ]
+      },
+      "Groundnut": {
+        "district": "NALGONDA",
+        "crop": "Groundnut",
+        "lowest_historical_hazard_window": "06-15",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.441,
+            "peak_stage_hazard": 0.7
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.307,
+            "peak_stage_hazard": 0.482
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.346,
+            "peak_stage_hazard": 0.539
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.34,
+            "peak_stage_hazard": 0.418
+          }
+        ]
+      },
+      "Red gram": {
+        "district": "NALGONDA",
+        "crop": "Red gram",
+        "lowest_historical_hazard_window": "06-01",
+        "windows": [
+          {
+            "sowing_mm_dd": "06-01",
+            "mean_stage_hazard_score": 0.369,
+            "peak_stage_hazard": 0.618
+          },
+          {
+            "sowing_mm_dd": "06-15",
+            "mean_stage_hazard_score": 0.507,
+            "peak_stage_hazard": 0.896
+          },
+          {
+            "sowing_mm_dd": "07-01",
+            "mean_stage_hazard_score": 0.526,
+            "peak_stage_hazard": 0.854
+          },
+          {
+            "sowing_mm_dd": "07-15",
+            "mean_stage_hazard_score": 0.599,
+            "peak_stage_hazard": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "p2_excess_rain_14d_reference_2022_2023": {
+    "note": "Reference only on 2022-2023 (the validation fold P2 selected on; NOT untouched out-of-sample!).",
+    "model": "flaml_automl",
+    "pr_auc": 0.506,
+    "roc_auc": 0.8832,
+    "brier": 0.0855,
+    "ece_5bin": 0.0587,
+    "unique_probs": 75
+  }
+}

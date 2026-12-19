@@ -1,0 +1,68 @@
+{
+  "generated_at_utc": "2026-12-18T19:53:05.977292+00:00",
+  "output_file": "open_meteo_et0_2010_2025_p3.csv",
+  "rows": 70128,
+  "districts": 12,
+  "date_min": "2010-01-01",
+  "date_max": "2025-12-31",
+  "nulls": {
+    "district": 0,
+    "date": 0,
+    "om_et0_mm": 0,
+    "et0_source": 0,
+    "hargreaves_et0_mm": 0
+  },
+  "source_counts": {
+    "open_meteo_era5_p2_existing": 43836,
+    "open_meteo_era5_p3_fetch": 26292
+  },
+  "jan_2016_overlap_check": {
+    "overlap_rows": 372,
+    "max_abs_diff_mm": 0.0,
+    "mean_abs_diff_mm": 0.0,
+    "exact_match_within_0_01": true
+  },
+  "era5_vs_hargreaves_comparison": {
+    "all_2010_2025": {
+      "n": 70128,
+      "om_mean_mm": 4.755,
+      "hs_mean_mm": 4.947,
+      "bias_hs_minus_om": 0.192,
+      "mae_mm": 0.675,
+      "rmse_mm": 0.896,
+      "pearson_r": 0.8272,
+      "r2": 0.6683
+    },
+    "early_2010_2015": {
+      "n": 26292,
+      "om_mean_mm": 4.804,
+      "hs_mean_mm": 5.01,
+      "bias_hs_minus_om": 0.205,
+      "mae_mm": 0.678,
+      "rmse_mm": 0.92,
+      "pearson_r": 0.8411,
+      "r2": 0.6887
+    },
+    "late_2016_2025": {
+      "n": 43836,
+      "om_mean_mm": 4.725,
+      "hs_mean_mm": 4.909,
+      "bias_hs_minus_om": 0.183,
+      "mae_mm": 0.673,
+      "rmse_mm": 0.881,
+      "pearson_r": 0.8212,
+      "r2": 0.653
+    },
+    "kharif_jun_oct15_2010_2025": {
+      "n": 26304,
+      "om_mean_mm": 4.092,
+      "hs_mean_mm": 4.482,
+      "bias_hs_minus_om": 0.389,
+      "mae_mm": 0.871,
+      "rmse_mm": 1.121,
+      "pearson_r": 0.6933,
+      "r2": 0.4039
+    }
+  },
+  "errors": []
+}

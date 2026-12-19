@@ -1,0 +1,13 @@
+district,zone,latitude,longitude,soil_bdod_0_5cm,soil_bdod_5_15cm,soil_clay_0_5cm,soil_clay_5_15cm,soil_phh2o_0_5cm,soil_phh2o_5_15cm,soil_sand_0_5cm,soil_sand_5_15cm,soil_silt_0_5cm,soil_silt_5_15cm,soil_soc_0_5cm,soil_soc_5_15cm
+ADILABAD,North Telangana,19.6641,78.532,,,,,,,,,,,,
+NIZAMABAD,North Telangana,18.6725,78.0941,,,,,,,,,,,,
+KARIMNAGAR,North Telangana,18.4386,79.1288,,,,,,,,,,,,
+WARANGAL,Central Telangana,17.9689,79.5941,,,,,,,,,,,,
+KHAMMAM,Central Telangana,17.2473,80.1514,,,,,,,,,,,,
+B. KOTHAGUDEM,Central Telangana,17.5544,80.6197,,,,,,,,,,,,
+MEDAK,Central Telangana,18.046,78.2608,,,,,,,,,,,,
+HYDERABAD,Central Telangana,17.385,78.4867,,,,,,,,,,,,
+RANGAREDDY,South Telangana,17.34,78.25,1.53,1.56,28.1,35.3,6.5,6.5,45.8,39.4,26.0,25.3,13.5,8.9
+NALGONDA,South Telangana,17.0575,79.2684,,,,,,,,,,,,
+MAHABUBNAGAR,South Telangana,16.7488,78.0035,,,,,,,,,,,,
+JOGULAMBA GADWAL,South Telangana,16.2333,77.8,,,,,,,,,,,,

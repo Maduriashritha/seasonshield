@@ -1,0 +1,516 @@
+{
+  "generated_at_utc": "2026-12-18T19:52:56.845491+00:00",
+  "source": "ISRIC SoilGrids v2 REST API + TELANGANA.shp (LGD LCC_WGS84)",
+  "total_districts": 12,
+  "recovered_districts": 11,
+  "unrecovered_districts": 1,
+  "output_file": "soilgrids_recovered_12districts.csv",
+  "audit": {
+    "ADILABAD": {
+      "status": "RECOVERED_SHP_RURAL",
+      "attempts": 1,
+      "valid": true,
+      "flags": [],
+      "history": [
+        {
+          "village": "Mangurla",
+          "mandal": "SATHNALA",
+          "lat": 19.63032,
+          "lon": 78.66946,
+          "dist_km": 14.88,
+          "hit": true,
+          "valid": true,
+          "flags": []
+        }
+      ]
+    },
+    "NIZAMABAD": {
+      "status": "RECOVERED_SHP_RURAL",
+      "attempts": 1,
+      "valid": true,
+      "flags": [],
+      "history": [
+        {
+          "village": "Suddapalle",
+          "mandal": "DICHPALLY",
+          "lat": 18.61913,
+          "lon": 78.22537,
+          "dist_km": 15.05,
+          "hit": true,
+          "valid": true,
+          "flags": []
+        }
+      ]
+    },
+    "KARIMNAGAR": {
+      "status": "RECOVERED_SHP_RURAL",
+      "attempts": 1,
+      "valid": true,
+      "flags": [],
+      "history": [
+        {
+          "village": "Vedurughattu",
+          "mandal": "CHOPPADANDI",
+          "lat": 18.55576,
+          "lon": 79.2068,
+          "dist_km": 15.41,
+          "hit": true,
+          "valid": true,
+          "flags": []
+        }
+      ]
+    },
+    "WARANGAL": {
+      "status": "RECOVERED_SHP_RURAL",
+      "attempts": 1,
+      "valid": true,
+      "flags": [],
+      "history": [
+        {
+          "village": "Gavicherla",
+          "mandal": "SANGAM",
+          "lat": 17.86516,
+          "lon": 79.67888,
+          "dist_km": 14.61,
+          "hit": true,
+          "valid": true,
+          "flags": []
+        }
+      ]
+    },
+    "KHAMMAM": {
+      "status": "RECOVERED_SHP_RURAL",
+      "attempts": 1,
+      "valid": true,
+      "flags": [],
+      "history": [
+        {
+          "village": "Papapatapally",
+          "mandal": "RAGHUNADHAPALEM",
+          "lat": 17.37748,
+          "lon": 80.18658,
+          "dist_km": 14.95,
+          "hit": true,
+          "valid": true,
+          "flags": []
+        }
+      ]
+    },
+    "B. KOTHAGUDEM": {
+      "status": "RECOVERED_SHP_RURAL",
+      "attempts": 1,
+      "valid": true,
+      "flags": [],
+      "history": [
+        {
+          "village": "Kakarla",
+          "mandal": "JULURUPADU",
+          "lat": 17.4254,
+          "lon": 80.56421,
+          "dist_km": 15.5,
+          "hit": true,
+          "valid": true,
+          "flags": []
+        }
+      ]
+    },
+    "MEDAK": {
+      "status": "RECOVERED_SHP_RURAL",
+      "attempts": 1,
+      "valid": true,
+      "flags": [],
+      "history": [
+        {
+          "village": "Variguntham",
+          "mandal": "KULCHARAM",
+          "lat": 17.93917,
+          "lon": 78.17978,
+          "dist_km": 14.65,
+          "hit": true,
+          "valid": true,
+          "flags": []
+        }
+      ]
+    },
+    "HYDERABAD": {
+      "status": "UNRECOVERED_MASKED",
+      "attempts": 12,
+      "valid": false,
+      "history": [
+        {
+          "village": "Secunderabad (CB)",
+          "lat": 17.46199,
+          "lon": 78.49318,
+          "dist_km": 8.59,
+          "hit": false
+        },
+        {
+          "village": "GHMC",
+          "lat": 17.44519,
+          "lon": 78.52425,
+          "dist_km": 7.79,
+          "hit": false
+        },
+        {
+          "village": "GHMC",
+          "lat": 17.40824,
+          "lon": 78.42186,
+          "dist_km": 7.35,
+          "hit": false
+        },
+        {
+          "village": "GHMC",
+          "lat": 17.32425,
+          "lon": 78.48032,
+          "dist_km": 6.79,
+          "hit": false
+        },
+        {
+          "village": "GHMC",
+          "lat": 17.34627,
+          "lon": 78.44735,
+          "dist_km": 6.0,
+          "hit": false
+        },
+        {
+          "village": "GHMC",
+          "lat": 17.41924,
+          "lon": 78.4453,
+          "dist_km": 5.81,
+          "hit": false
+        },
+        {
+          "village": "GHMC",
+          "lat": 17.43201,
+          "lon": 78.48715,
+          "dist_km": 5.23,
+          "hit": false
+        },
+        {
+          "village": "GHMC",
+          "lat": 17.38074,
+          "lon": 78.44091,
+          "dist_km": 4.88,
+          "hit": false
+        },
+        {
+          "village": "GHMC",
+          "lat": 17.3635,
+          "lon": 78.51464,
+          "dist_km": 3.81,
+          "hit": false
+        },
+        {
+          "village": "GHMC",
+          "lat": 17.38548,
+          "lon": 78.50537,
+          "dist_km": 1.98,
+          "hit": false
+        },
+        {
+          "village": "GHMC",
+          "lat": 17.3819,
+          "lon": 78.39816,
+          "dist_km": 9.4,
+          "hit": false
+        },
+        {
+          "village": "GHMC",
+          "lat": 17.43393,
+          "lon": 78.44815,
+          "dist_km": 6.81,
+          "hit": false
+        }
+      ]
+    },
+    "RANGAREDDY": {
+      "status": "RECOVERED_P2_ORIGINAL",
+      "attempts": 0,
+      "valid": true,
+      "flags": []
+    },
+    "NALGONDA": {
+      "status": "RECOVERED_SHP_RURAL_RETRY",
+      "attempts": 12,
+      "valid": true,
+      "history": [
+        {
+          "village": "Chervugattu",
+          "lat": 17.1856,
+          "lon": 79.22125,
+          "dist_km": 15.1,
+          "hit": false
+        },
+        {
+          "village": "Mangalpally",
+          "lat": 17.12287,
+          "lon": 79.39807,
+          "dist_km": 15.58,
+          "hit": false
+        },
+        {
+          "village": "Auravani",
+          "lat": 17.14548,
+          "lon": 79.17044,
+          "dist_km": 14.29,
+          "hit": false
+        },
+        {
+          "village": "Kalvalapally",
+          "lat": 17.11001,
+          "lon": 79.13054,
+          "dist_km": 15.77,
+          "hit": false
+        },
+        {
+          "village": "China Madaram",
+          "lat": 16.93928,
+          "lon": 79.31836,
+          "dist_km": 14.18,
+          "hit": false
+        },
+        {
+          "village": "Chetla Chenaram",
+          "lat": 16.93168,
+          "lon": 79.28737,
+          "dist_km": 14.13,
+          "hit": false
+        },
+        {
+          "village": "G.Yadavelly",
+          "lat": 16.96265,
+          "lon": 79.14969,
+          "dist_km": 16.45,
+          "hit": false
+        },
+        {
+          "village": "Kattangur",
+          "lat": 17.15202,
+          "lon": 79.3153,
+          "dist_km": 11.63,
+          "hit": false
+        },
+        {
+          "village": "Elikatte",
+          "lat": 17.15923,
+          "lon": 79.10254,
+          "dist_km": 20.94,
+          "hit": false
+        },
+        {
+          "village": "Urumadla",
+          "lat": 17.19351,
+          "lon": 79.09347,
+          "dist_km": 23.96,
+          "hit": false
+        },
+        {
+          "village": "Peddakaparthy",
+          "lat": 17.22953,
+          "lon": 79.0761,
+          "dist_km": 27.99,
+          "hit": false
+        },
+        {
+          "village": "Velmaguda",
+          "lat": 16.7847,
+          "lon": 79.19897,
+          "dist_km": 31.22,
+          "hit": false
+        }
+      ],
+      "flags": [],
+      "retry_village": "Chervugattu",
+      "retry_note": "Recovered on polite 13s-spaced retry; prior 12 attempts followed Hyderabad burst (likely ISRIC rate limit / throttle)."
+    },
+    "MAHABUBNAGAR": {
+      "status": "RECOVERED_SHP_RURAL_RETRY",
+      "attempts": 12,
+      "valid": true,
+      "history": [
+        {
+          "village": "Yenmanagandla",
+          "lat": 16.88534,
+          "lon": 78.03235,
+          "dist_km": 15.49,
+          "hit": false
+        },
+        {
+          "village": "Karvena",
+          "lat": 16.67032,
+          "lon": 78.11207,
+          "dist_km": 14.49,
+          "hit": false
+        },
+        {
+          "village": "Ibrahimbad",
+          "lat": 16.84547,
+          "lon": 77.89585,
+          "dist_km": 15.71,
+          "hit": false
+        },
+        {
+          "village": "Burgupalle",
+          "lat": 16.70831,
+          "lon": 78.1449,
+          "dist_km": 15.72,
+          "hit": false
+        },
+        {
+          "village": "Chakrapur",
+          "lat": 16.63944,
+          "lon": 77.93764,
+          "dist_km": 14.04,
+          "hit": false
+        },
+        {
+          "village": "Polepalle",
+          "lat": 16.81747,
+          "lon": 78.11387,
+          "dist_km": 14.01,
+          "hit": false
+        },
+        {
+          "village": "Jadcherla",
+          "lat": 16.7806,
+          "lon": 78.12989,
+          "dist_km": 13.91,
+          "hit": false
+        },
+        {
+          "village": "Manikonda",
+          "lat": 16.72706,
+          "lon": 77.89796,
+          "dist_km": 11.5,
+          "hit": false
+        },
+        {
+          "village": "Vallur",
+          "lat": 16.79449,
+          "lon": 78.07844,
+          "dist_km": 9.46,
+          "hit": false
+        },
+        {
+          "village": "Teegalapalle",
+          "lat": 16.80565,
+          "lon": 78.03298,
+          "dist_km": 7.06,
+          "hit": false
+        },
+        {
+          "village": "Burgupalle",
+          "lat": 16.80335,
+          "lon": 77.77185,
+          "dist_km": 25.4,
+          "hit": false
+        },
+        {
+          "village": "Vaspula",
+          "lat": 16.77067,
+          "lon": 78.2745,
+          "dist_km": 28.96,
+          "hit": false
+        }
+      ],
+      "flags": [],
+      "retry_village": "Yenmanagandla",
+      "retry_note": "Recovered on polite 13s-spaced retry; prior 12 attempts followed Hyderabad burst (likely ISRIC rate limit / throttle)."
+    },
+    "JOGULAMBA GADWAL": {
+      "status": "RECOVERED_SHP_RURAL_RETRY",
+      "attempts": 12,
+      "valid": true,
+      "history": [
+        {
+          "village": "Thimmapur",
+          "lat": 16.15847,
+          "lon": 77.91352,
+          "dist_km": 14.7,
+          "hit": false
+        },
+        {
+          "village": "Yelkur",
+          "lat": 16.10839,
+          "lon": 77.75604,
+          "dist_km": 14.66,
+          "hit": false
+        },
+        {
+          "village": "Peddadinne",
+          "lat": 16.09156,
+          "lon": 77.83541,
+          "dist_km": 16.21,
+          "hit": false
+        },
+        {
+          "village": "Kondair",
+          "lat": 16.13498,
+          "lon": 77.87818,
+          "dist_km": 13.76,
+          "hit": false
+        },
+        {
+          "village": "Chelagarlapadu",
+          "lat": 16.10687,
+          "lon": 77.72325,
+          "dist_km": 16.27,
+          "hit": false
+        },
+        {
+          "village": "Ryalampad",
+          "lat": 16.18199,
+          "lon": 77.65174,
+          "dist_km": 16.83,
+          "hit": false
+        },
+        {
+          "village": "Itikyal",
+          "lat": 16.08732,
+          "lon": 77.84767,
+          "dist_km": 17.01,
+          "hit": false
+        },
+        {
+          "village": "Udandapur",
+          "lat": 16.07118,
+          "lon": 77.79602,
+          "dist_km": 18.03,
+          "hit": false
+        },
+        {
+          "village": "Neelahalli",
+          "lat": 16.27746,
+          "lon": 77.62605,
+          "dist_km": 19.21,
+          "hit": false
+        },
+        {
+          "village": "Vemula",
+          "lat": 16.06154,
+          "lon": 77.88963,
+          "dist_km": 21.36,
+          "hit": false
+        },
+        {
+          "village": "Vittalapuram",
+          "lat": 16.04659,
+          "lon": 77.72828,
+          "dist_km": 22.13,
+          "hit": false
+        },
+        {
+          "village": "Eerlabanda",
+          "lat": 16.2772,
+          "lon": 77.58508,
+          "dist_km": 23.46,
+          "hit": false
+        }
+      ],
+      "flags": [],
+      "retry_village": "Thimmapur",
+      "retry_note": "Recovered on polite 13s-spaced retry; prior 12 attempts followed Hyderabad burst (likely ISRIC rate limit / throttle)."
+    }
+  },
+  "updated_at_utc": "2026-12-18T19:54:25.453376+00:00"
+}

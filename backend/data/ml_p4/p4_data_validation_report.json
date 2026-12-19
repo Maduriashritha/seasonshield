@@ -1,0 +1,167 @@
+{
+  "validated_at_utc": "2026-12-18T20:16:28.609825+00:00",
+  "temporal_scope": "2010-01-01 to 2023-12-31 (2024-2025 excluded)",
+  "alignment": {
+    "expected_district_date_keys": 61356,
+    "nasa_power_dev_matches": true,
+    "p3_et0_dev_matches": true,
+    "p4_era5_ext_matches": true,
+    "era5_duplicates": 0,
+    "climate_indices_dates_match": true,
+    "climate_indices_duplicates": 0
+  },
+  "era5_extended_checks": {
+    "rows": 61356,
+    "districts": 12,
+    "wind_gust_ge_wind_max": true,
+    "nasa_vs_om_rh_pearson_r": 0.9055,
+    "nasa_vs_om_rh_mean_bias_pct": 1.156,
+    "columns": {
+      "om_pressure_msl_hpa": {
+        "unit": "hPa",
+        "nulls": 0,
+        "min": 994.6,
+        "median": 1008.8,
+        "max": 1020.3,
+        "within_physical_range": true
+      },
+      "om_dewpoint_c": {
+        "unit": "\u00b0C",
+        "nulls": 0,
+        "min": -3.5,
+        "median": 18.6,
+        "max": 25.7,
+        "within_physical_range": true
+      },
+      "om_wind_max_kmh": {
+        "unit": "km/h",
+        "nulls": 0,
+        "min": 4.3,
+        "median": 13.5,
+        "max": 47.5,
+        "within_physical_range": true
+      },
+      "om_wind_gust_kmh": {
+        "unit": "km/h",
+        "nulls": 0,
+        "min": 11.5,
+        "median": 29.9,
+        "max": 86.4,
+        "within_physical_range": true
+      },
+      "om_wind_dir_deg": {
+        "unit": "\u00b0",
+        "nulls": 0,
+        "min": 0.0,
+        "median": 177.0,
+        "max": 360.0,
+        "within_physical_range": true
+      },
+      "om_sm_0_7cm": {
+        "unit": "m\u00b3/m\u00b3",
+        "nulls": 0,
+        "min": 0.07,
+        "median": 0.236,
+        "max": 0.516,
+        "within_physical_range": true
+      },
+      "om_sm_7_28cm": {
+        "unit": "m\u00b3/m\u00b3",
+        "nulls": 0,
+        "min": 0.096,
+        "median": 0.265,
+        "max": 0.518,
+        "within_physical_range": true
+      },
+      "om_vpd_max_kpa": {
+        "unit": "kPa",
+        "nulls": 0,
+        "min": 0.12,
+        "median": 2.6,
+        "max": 8.82,
+        "within_physical_range": true
+      },
+      "om_rh_mean_pct": {
+        "unit": "%",
+        "nulls": 0,
+        "min": 13.0,
+        "median": 63.0,
+        "max": 99.0,
+        "within_physical_range": true
+      }
+    }
+  },
+  "climate_indices_checks": {
+    "rows": 5113,
+    "forbidden_unlagged_columns": [],
+    "oni_constant_within_month": true,
+    "dmi_constant_within_month": true,
+    "oni_lag2m_equals_prev_lag1m": true,
+    "dmi_lag2m_equals_prev_lag1m": true,
+    "mjo_lag_null_dates": [
+      "2010-01-01"
+    ],
+    "mjo_lag_null_explanation": "Expected single-day boundary null on 2010-01-01 because BoM MJO daily RMM was parsed starting 2010-01-01 and lagged by 1 day (no 2009-12-31 parsed). Excluded automatically from Kharif (Jun 1 - Oct 15) modeling rows \u2014 zero imputation needed.",
+    "kharif_window_nulls": {
+      "date": 0,
+      "mjo_rmm1_lag1d": 0,
+      "mjo_rmm2_lag1d": 0,
+      "mjo_phase_lag1d": 0,
+      "mjo_amp_lag1d": 0,
+      "oni_lag1m": 0,
+      "oni_lag2m": 0,
+      "dmi_lag1m": 0,
+      "dmi_lag2m": 0
+    },
+    "ranges": {
+      "mjo_rmm1_lag1d": {
+        "min": -4.18,
+        "max": 3.558
+      },
+      "mjo_rmm2_lag1d": {
+        "min": -2.836,
+        "max": 4.026
+      },
+      "mjo_phase_lag1d": {
+        "min": 1.0,
+        "max": 8.0
+      },
+      "mjo_amp_lag1d": {
+        "min": 0.013,
+        "max": 4.82
+      },
+      "oni_lag1m": {
+        "min": -1.57,
+        "max": 2.59
+      },
+      "oni_lag2m": {
+        "min": -1.57,
+        "max": 2.59
+      },
+      "dmi_lag1m": {
+        "min": -0.757,
+        "max": 0.964
+      },
+      "dmi_lag2m": {
+        "min": -0.757,
+        "max": 0.964
+      }
+    }
+  },
+  "soilgrids_p3_summary": {
+    "recovered_districts": 11,
+    "missing_district": [
+      "HYDERABAD"
+    ]
+  },
+  "leakage_checks": {
+    "base_features_strictly_causal": true,
+    "targets_strictly_forward_t_plus_1": true
+  },
+  "kharif_2010_2023_target_prevalence": {
+    "rows": 23016,
+    "dry_spell_14d": 0.2811,
+    "excess_rain_14d": 0.0471,
+    "excess_rain_7d": 0.0373
+  }
+}

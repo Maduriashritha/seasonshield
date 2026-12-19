@@ -1,0 +1,128 @@
+[
+  {
+    "crop": "Rice",
+    "variety": "Telangana Sona (RNR 15048)",
+    "duration_days_min": 120,
+    "duration_days_max": 125,
+    "duration_note": "Short-duration super-fine rice; commonly cited as ~120-125 days (approx. 125 days).",
+    "duration_source_url": "https://www.pjtau.edu.in/files/amadvise/2019/STATE-Telugu-English-51.pdf",
+    "duration_confidence": "pjtsau_primary"
+  },
+  {
+    "crop": "Rice",
+    "variety": "Bathukamma (JGL 18047)",
+    "duration_days_min": 125,
+    "duration_days_max": 135,
+    "duration_note": "Medium-short duration fine grain variety; verify exact seed-lot maturity with local PJTSAU/KVK bulletin.",
+    "duration_source_url": "https://pjtau.edu.in/director-of-research-2/",
+    "duration_confidence": "secondary_published"
+  },
+  {
+    "crop": "Rice",
+    "variety": "Kunaram Sannalu (KNM 118)",
+    "duration_days_min": 120,
+    "duration_days_max": 130,
+    "duration_note": "Approx. 120-125 days in Kharif and 125-130 days in Rabi; confirm against current ARS Kunaram bulletin.",
+    "duration_source_url": "https://pjtau.edu.in/agricultural-research-station-kunaram/",
+    "duration_confidence": "secondary_published"
+  },
+  {
+    "crop": "Rice",
+    "variety": "Somnath (WGL 347)",
+    "duration_days_min": 135,
+    "duration_days_max": 135,
+    "duration_note": "Medium-duration variety (~135 days) cited in ICAR/research profiles; confirm exact local maturity.",
+    "duration_source_url": "https://pjtau.edu.in/director-of-research-2/",
+    "duration_confidence": "secondary_published"
+  },
+  {
+    "crop": "Cotton",
+    "variety": "Locally notified Bt cotton hybrid (select by district/seed availability)",
+    "duration_days_min": null,
+    "duration_days_max": null,
+    "duration_note": "No single fixed duration assigned because maturity varies across commercially notified Bt cotton hybrids; verify on seed packet and district notification.",
+    "duration_source_url": "https://www.pjtau.edu.in/files/amadvise/2024/pjtsau-weather-bulletin-2024-052.pdf",
+    "duration_confidence": "varies_by_hybrid"
+  },
+  {
+    "crop": "Maize",
+    "variety": "DHM 117",
+    "duration_days_min": 90,
+    "duration_days_max": 105,
+    "duration_note": "Early-to-medium maturing maize hybrid listed in PJTSAU portal (90-105 days).",
+    "duration_source_url": "https://pjtau.edu.in/director-of-research-2/",
+    "duration_confidence": "pjtsau_primary"
+  },
+  {
+    "crop": "Maize",
+    "variety": "DHM 121",
+    "duration_days_min": 100,
+    "duration_days_max": 100,
+    "duration_note": "Medium-maturity single-cross maize hybrid (~100 days); confirm local seasonal duration via PJTSAU/ICAR-IIMR.",
+    "duration_source_url": "https://pjtau.edu.in/director-of-research-2/",
+    "duration_confidence": "secondary_published"
+  },
+  {
+    "crop": "Maize",
+    "variety": "Karimnagar Makka-1",
+    "duration_days_min": 111,
+    "duration_days_max": 114,
+    "duration_note": "Single-cross hybrid (KNMH 4010131) bred by ARS Karimnagar (PJTSAU); physiological maturity 111-114 days in PPV&FRA/ICAR records.",
+    "duration_source_url": "https://pjtau.edu.in/director-of-research-2/",
+    "duration_confidence": "icrisat_icar_primary"
+  },
+  {
+    "crop": "Groundnut",
+    "variety": "JCG-2141",
+    "duration_days_min": 100,
+    "duration_days_max": 115,
+    "duration_note": "Bred at RARS Jagtial (PJTSAU); ~100 days rainfed and ~110-115 days irrigated. Confirm with current district KVK package.",
+    "duration_source_url": "https://pjtau.edu.in/south-telangana-zone/",
+    "duration_confidence": "secondary_published"
+  },
+  {
+    "crop": "Red gram (Pigeonpea)",
+    "variety": "PRG-100",
+    "duration_days_min": 150,
+    "duration_days_max": 180,
+    "duration_note": "Medium-duration rainfed pigeonpea group (typically 150-180 days per ICAR-CRIDA zone notes).",
+    "duration_source_url": "https://pjtau.edu.in/south-telangana-zone/",
+    "duration_confidence": "icrisat_icar_primary"
+  },
+  {
+    "crop": "Red gram (Pigeonpea)",
+    "variety": "PRG-158",
+    "duration_days_min": 150,
+    "duration_days_max": 165,
+    "duration_note": "Released by RARS Palem (PJTSAU); medium-duration (~150-165 days) suited to erratic rainfall.",
+    "duration_source_url": "https://pjtau.edu.in/south-telangana-zone/",
+    "duration_confidence": "secondary_published"
+  },
+  {
+    "crop": "Red gram (Pigeonpea)",
+    "variety": "PRG-176 (Ujwala)",
+    "duration_days_min": 168,
+    "duration_days_max": 180,
+    "duration_note": "Developed by PJTSAU; cited at ~168-180 days maturity in ICRISAT and published Telangana field trials.",
+    "duration_source_url": "https://pjtau.edu.in/south-telangana-zone/",
+    "duration_confidence": "icrisat_icar_primary"
+  },
+  {
+    "crop": "Red gram (Pigeonpea)",
+    "variety": "ICPH-2740 (Mannemkonda Kandi)",
+    "duration_days_min": 175,
+    "duration_days_max": 190,
+    "duration_note": "Medium-long duration pigeonpea hybrid co-developed/promoted via ICRISAT and PJTSAU (~175-190 days).",
+    "duration_source_url": "https://pjtau.edu.in/south-telangana-zone/",
+    "duration_confidence": "icrisat_icar_primary"
+  },
+  {
+    "crop": "Red gram (Pigeonpea)",
+    "variety": "ASHA",
+    "duration_days_min": 160,
+    "duration_days_max": 180,
+    "duration_note": "Official line ICPL 87119 bred by ICRISAT; medium-duration variety (~160-180 days in standard maturity range).",
+    "duration_source_url": "https://pjtau.edu.in/director-of-research-2/",
+    "duration_confidence": "icrisat_icar_primary"
+  }
+]
