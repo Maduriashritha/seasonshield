@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
+  --color-paper: #f6f7f2;
+  --color-panel: #ffffff;
+  --color-ink: #18251f;
+  --color-muted: #545f58;
+  --color-line: #e3e9e1;
+  --color-forest: #153d32;
+  --color-lime: #b6d96c;
+  --color-sage: #e9f0e6;
+  --color-brand: #28624b;
+  --color-subtle: #f2f5ee;
+  --shadow-panel: 0 2px 4px #1b342006, 0 10px 24px #1b342003;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body { background: var(--color-paper); color: var(--color-ink); }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --color-paper: #111d18;
+    --color-panel: #182820;
+    --color-ink: #edf3eb;
+    --color-muted: #bccbc0;
+    --color-line: #34463b;
+    --color-sage: #294538;
+    --color-brand: #b1dbad;
+    --color-subtle: #20362b;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

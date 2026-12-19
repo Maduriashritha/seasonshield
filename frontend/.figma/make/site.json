@@ -1,0 +1,10 @@
+{
+  "description": "Helps farmers and agricultural decision-makers in Telangana assess weather and crop risks, track growth stages, and act on timely, data-informed recommendations.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
